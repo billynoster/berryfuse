@@ -17,6 +17,10 @@ html {
   scroll-padding-top: 8.5rem;
 }
 
+[data-sticky-header] {
+  overflow-anchor: none;
+}
+
 body {
   margin: 0;
   background: var(--ivory);

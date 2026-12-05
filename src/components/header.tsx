@@ -8,13 +8,42 @@ import { useCart } from "@/components/cart-provider";
 import { commerceEnabled } from "@/config/features";
 import { isCurrentPath, primaryNav } from "@/lib/nav";
 
+const COMPACT_AFTER = 64;
+const EXPAND_BEFORE = 16;
+
+let compactNow = false;
+let listening = false;
+const compactListeners = new Set<() => void>();
+
+function compactFor(scrollY: number, current: boolean) {
+  return current ? scrollY > EXPAND_BEFORE : scrollY > COMPACT_AFTER;
+}
+
+function publishCompact() {
+  const next = compactFor(window.scrollY, compactNow);
+  if (next === compactNow) return;
+  compactNow = next;
+  for (const listener of compactListeners) listener();
+}
+
 function subscribeScroll(onStoreChange: () => void) {
-  window.addEventListener("scroll", onStoreChange, { passive: true });
-  return () => window.removeEventListener("scroll", onStoreChange);
+  compactListeners.add(onStoreChange);
+  if (!listening) {
+    listening = true;
+    compactNow = compactFor(window.scrollY, false);
+    window.addEventListener("scroll", publishCompact, { passive: true });
+  }
+  return () => {
+    compactListeners.delete(onStoreChange);
+    if (compactListeners.size === 0 && listening) {
+      window.removeEventListener("scroll", publishCompact);
+      listening = false;
+    }
+  };
 }
 
 function compactSnapshot() {
-  return window.scrollY > 12;
+  return compactNow;
 }
 
 export function Header() {
