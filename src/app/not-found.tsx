@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+};
+
+export default function NotFound() {
+  return (
+    <div className="mx-auto w-full max-w-[1280px] px-4 py-16 sm:px-6">
+      <h1>That page is not here</h1>
+      <p className="mt-6 max-w-xl">Try the flavors, the six picker, or the story.</p>
+      <div className="mt-8 flex flex-col items-start gap-2">
+        <Link href="/" className="inline-flex min-h-11 items-center font-bold underline">
+          Home
+        </Link>
+        <Link href="/flavors" className="inline-flex min-h-11 items-center font-bold underline">
+          Flavors
+        </Link>
+      </div>
+    </div>
+  );
+}
