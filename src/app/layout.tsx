@@ -5,6 +5,7 @@ import { CartAnnouncer, CartProvider, SiteFrame } from "@/components/cart-provid
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { commerceEnabled } from "@/config/features";
+import { siteUrl, titleTemplate } from "@/lib/seo";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -22,12 +23,13 @@ const barlow = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Berry Fuse",
-    template: "%s · Berry Fuse",
+    template: titleTemplate,
   },
-  description: "Berry Fuse sparkling. Six flavor pairings, coming soon.",
-  robots: { index: false, follow: false, nocache: true },
+  description: "Six sparkling flavor pairings. One refreshingly simple idea. Coming soon from Berry Fuse.",
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

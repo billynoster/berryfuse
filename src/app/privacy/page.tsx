@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
+import { pageMetadata, publicPages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description: "What this Berry Fuse site stores, and what it does not.",
-};
+export const metadata = pageMetadata(publicPages.privacy);
 
 export default function PrivacyPage() {
   return (

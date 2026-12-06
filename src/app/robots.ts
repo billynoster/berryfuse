@@ -1,10 +1,6 @@
 import type { MetadataRoute } from "next";
+import { robotsPolicy } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: "*",
-      disallow: "/",
-    },
-  };
+  return robotsPolicy();
 }

@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CampaignHero } from "@/components/campaign-hero";
+import { pageMetadata, publicPages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our story",
-  description: "Berry Fuse began with a curiosity about unexpected flavor combinations.",
-};
+export const metadata = pageMetadata(publicPages.story);
 
 const motion = {
   src1920: "/hero/03-motion-1920.webp",

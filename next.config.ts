@@ -9,11 +9,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
     return [
-      {
-        source: "/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-      },
+      { source: "/api/:path*", headers: noindex },
+      { source: "/bag/:path*", headers: noindex },
+      { source: "/review/:path*", headers: noindex },
     ];
   },
 };

@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
+import { pageMetadata, publicPages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "FAQ",
-  description: "Questions about Berry Fuse while the drinks are still in development.",
-};
+export const metadata = pageMetadata(publicPages.faq);
 
 const questions = [
   {

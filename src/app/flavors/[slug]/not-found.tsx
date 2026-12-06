@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { products } from "@/lib/catalog";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = privateMetadata({
   title: "Flavor not found",
-};
+  description: "Berry Fuse has six pairings. Choose one of these.",
+});
 
 export default function MissingFlavor() {
   return (

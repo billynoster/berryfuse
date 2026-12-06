@@ -6,6 +6,7 @@ import { ProductPurchase } from "@/components/product-purchase";
 import { SwirlMark } from "@/components/swirl";
 import { commerceEnabled } from "@/config/features";
 import { getProduct, otherProducts, products } from "@/lib/catalog";
+import { flavorMetadata, privateMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -18,11 +19,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = getProduct(slug);
-  if (!product) return { title: "Flavor not found" };
-  return {
-    title: product.name,
-    description: `${product.name}. ${product.descriptor}. A Berry Fuse sparkling pairing still in development.`,
-  };
+  if (!product) return privateMetadata({ title: "Flavor not found" });
+  return flavorMetadata(product);
 }
 
 export default async function FlavorPage({ params }: PageProps) {

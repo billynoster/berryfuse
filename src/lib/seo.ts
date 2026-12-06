@@ -1,0 +1,204 @@
+import type { Metadata, MetadataRoute } from "next";
+import { products, type Product } from "@/lib/catalog";
+
+/** Apex origin. Canonical URLs and the sitemap use this host. */
+export const siteUrl = "https://berryfuse.com";
+
+export const titleSuffix = " · Berry Fuse";
+export const titleTemplate = `%s${titleSuffix}`;
+
+export type ShareImage = {
+  url: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+const orchardImage: ShareImage = {
+  url: "/hero/02-orchard-1920.webp",
+  width: 1920,
+  height: 1080,
+  alt: "Three chilled Berry Fuse cans with fruit at their feet: Blackberry and Lime with blackberries and lime, Strawberry and Hibiscus with strawberries and a hibiscus flower, and Blueberry and Lemon with blueberries and lemon.",
+};
+
+const lineupImage: ShareImage = {
+  url: "/hero/01-lineup-1920.webp",
+  width: 1920,
+  height: 1080,
+  alt: "Six Berry Fuse cans on cream steps. In front, left to right: Blackberry and Lime, Strawberry and Hibiscus, and Blueberry and Lemon. Behind them: Raspberry and Peach, Cranberry and Orange, and Black Cherry and Raspberry.",
+};
+
+const motionImage: ShareImage = {
+  url: "/hero/03-motion-1920.webp",
+  width: 1920,
+  height: 1080,
+  alt: "Three Berry Fuse cans floating in front of pink and gold shapes: Raspberry and Peach, Cranberry and Orange, and Black Cherry and Raspberry.",
+};
+
+export type PublicPage = {
+  path: string;
+  title: string;
+  description: string;
+  absoluteTitle?: boolean;
+  image: ShareImage;
+};
+
+/** Real public pages, in sitemap order. Flavor URLs are added from the catalog. */
+export const publicPages = {
+  home: {
+    path: "/",
+    title: "Berry Fuse",
+    absoluteTitle: true,
+    description: "Six sparkling flavor pairings. One refreshingly simple idea. Coming soon from Berry Fuse.",
+    image: orchardImage,
+  },
+  flavors: {
+    path: "/flavors",
+    title: "Flavors",
+    description: "Six Berry Fuse sparkling pairings. Descriptions are provisional while the drinks are in development.",
+    image: lineupImage,
+  },
+  build: {
+    path: "/build",
+    title: "Build your six",
+    description: "Mix, match, and double up. Pick six Berry Fuse cans. This does not place an order.",
+    image: orchardImage,
+  },
+  story: {
+    path: "/story",
+    title: "Our story",
+    description: "Berry Fuse began with a curiosity about unexpected flavor combinations.",
+    image: motionImage,
+  },
+  faq: {
+    path: "/faq",
+    title: "FAQ",
+    description: "Questions about Berry Fuse while the drinks are still in development.",
+    image: orchardImage,
+  },
+  contact: {
+    path: "/contact",
+    title: "Contact",
+    description: "Contact Berry Fuse. Messages are not being collected yet.",
+    image: orchardImage,
+  },
+  retail: {
+    path: "/retail",
+    title: "Retail inquiries",
+    description: "Retail inquiries for Berry Fuse. Messages are not being collected yet.",
+    image: orchardImage,
+  },
+  privacy: {
+    path: "/privacy",
+    title: "Privacy",
+    description: "What this Berry Fuse site stores, and what it does not.",
+    image: orchardImage,
+  },
+} as const satisfies Record<string, PublicPage>;
+
+/** Paths that must stay out of the sitemap and out of the index. */
+export const privatePathPrefixes = ["/api/", "/bag", "/review"] as const;
+
+export function canonicalUrl(path: string): string {
+  if (path === "/" || path === "") return siteUrl;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${siteUrl}${normalized}`;
+}
+
+export function socialTitle(title: string, absoluteTitle = false): string {
+  return absoluteTitle ? title : `${title}${titleSuffix}`;
+}
+
+export function indexablePaths(): string[] {
+  return [
+    publicPages.home.path,
+    publicPages.flavors.path,
+    ...products.map((product) => `/flavors/${product.slug}`),
+    publicPages.build.path,
+    publicPages.story.path,
+    publicPages.faq.path,
+    publicPages.contact.path,
+    publicPages.retail.path,
+    publicPages.privacy.path,
+  ];
+}
+
+export function isPrivatePath(path: string): boolean {
+  return privatePathPrefixes.some((prefix) => path === prefix || path.startsWith(prefix));
+}
+
+export function flavorDescription(product: Pick<Product, "name" | "descriptor">): string {
+  return `${product.name}. ${product.descriptor}. A Berry Fuse sparkling pairing still in development.`;
+}
+
+export function pageMetadata(page: PublicPage): Metadata {
+  const url = canonicalUrl(page.path);
+  const title = socialTitle(page.title, page.absoluteTitle);
+  const landscape = page.image.width >= page.image.height;
+  return {
+    title: page.absoluteTitle ? { absolute: page.title } : page.title,
+    description: page.description,
+    alternates: { canonical: url },
+    robots: { index: true, follow: true },
+    openGraph: {
+      title,
+      description: page.description,
+      url,
+      siteName: "Berry Fuse",
+      locale: "en_US",
+      type: "website",
+      images: [
+        {
+          url: page.image.url,
+          alt: page.image.alt,
+          width: page.image.width,
+          height: page.image.height,
+          type: "image/webp",
+        },
+      ],
+    },
+    twitter: {
+      card: landscape ? "summary_large_image" : "summary",
+      title,
+      description: page.description,
+      images: [page.image.url],
+    },
+  };
+}
+
+export function flavorMetadata(product: Product): Metadata {
+  return pageMetadata({
+    path: `/flavors/${product.slug}`,
+    title: product.name,
+    description: flavorDescription(product),
+    image: {
+      url: product.image.src,
+      alt: product.image.alt,
+      width: product.image.width,
+      height: product.image.height,
+    },
+  });
+}
+
+export function privateMetadata({ title, description }: { title: string; description?: string }): Metadata {
+  return {
+    title,
+    ...(description ? { description } : {}),
+    robots: { index: false, follow: true },
+  };
+}
+
+export function sitemapEntries(): MetadataRoute.Sitemap {
+  return indexablePaths().map((path) => ({ url: canonicalUrl(path) }));
+}
+
+export function robotsPolicy(): MetadataRoute.Robots {
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: "/api/",
+    },
+    sitemap: `${siteUrl}/sitemap.xml`,
+  };
+}

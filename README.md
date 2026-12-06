@@ -1,6 +1,6 @@
 # Berry Fuse
 
-Pre-launch site for Berry Fuse sparkling. Commerce is behind `commerceEnabled` in `src/config/features.ts` and that flag is off. The public site has no bag, prices, or checkout. Pages send `noindex`.
+Pre-launch site for Berry Fuse sparkling. Commerce is behind `commerceEnabled` in `src/config/features.ts` and that flag is off. The public site has no bag, prices, or checkout. Public pages are eligible for search. Submit https://berryfuse.com/sitemap.xml in Google Search Console.
 
 ## Setup
 

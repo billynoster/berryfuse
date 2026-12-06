@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { HonestForm } from "@/components/honest-form";
+import { pageMetadata, publicPages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact Berry Fuse. Messages are not being collected yet.",
-};
+export const metadata = pageMetadata(publicPages.contact);
 
 export default function ContactPage() {
   return (

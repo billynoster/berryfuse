@@ -1,18 +1,16 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
+import { BuildIntro } from "@/components/build-intro";
 import { PackBuilder } from "@/components/pack-builder";
 import { PreferenceBuilder } from "@/components/preference-builder";
 import { commerceEnabled } from "@/config/features";
+import { pageMetadata, publicPages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Build your six",
-  description: "Mix, match, and double up. Pick six Berry Fuse cans. This does not place an order.",
-};
+export const metadata = pageMetadata(publicPages.build);
 
 export default function BuildPage() {
   return (
     <div className="mx-auto w-full max-w-[1440px] px-4 pt-5 pb-10 sm:px-6 lg:pt-8 lg:pb-14">
-      <Suspense fallback={<p>Loading the flavor picker.</p>}>
+      <Suspense fallback={commerceEnabled ? <p>Loading the flavor picker.</p> : <BuildIntro />}>
         {commerceEnabled ? (
           <>
             <h1>Build your six</h1>

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CampaignHero } from "@/components/campaign-hero";
 import { CanSlot } from "@/components/can-slot";
@@ -6,11 +5,9 @@ import { FlavorCard } from "@/components/flavor-card";
 import { HonestForm } from "@/components/honest-form";
 import { SwirlMark } from "@/components/swirl";
 import { getProduct, products } from "@/lib/catalog";
+import { pageMetadata, publicPages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Berry Fuse" },
-  description: "Six sparkling flavor pairings. One refreshingly simple idea. Coming soon from Berry Fuse.",
-};
+export const metadata = pageMetadata(publicPages.home);
 
 const orchard = {
   src1920: "/hero/02-orchard-1920.webp",

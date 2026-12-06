@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { HonestForm } from "@/components/honest-form";
+import { pageMetadata, publicPages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Retail inquiries",
-  description: "Retail inquiries for Berry Fuse. Messages are not being collected yet.",
-};
+export const metadata = pageMetadata(publicPages.retail);
 
 export default function RetailPage() {
   return (

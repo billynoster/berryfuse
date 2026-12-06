@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import { BuildFlavorCard } from "@/components/build-flavor-card";
+import { BuildIntro } from "@/components/build-intro";
 import { HonestForm } from "@/components/honest-form";
 import { SixPreview } from "@/components/six-preview";
 import { SwirlMark } from "@/components/swirl";
@@ -222,13 +223,7 @@ function PreferenceForm({ flavor }: { flavor: string }) {
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {live}
       </p>
-      <header className="build-intro">
-        <p className="text-[14px] leading-5 font-bold tracking-[0.18em]">MAKE IT YOURS</p>
-        <h1 ref={introRef} tabIndex={-1} className="mt-2 outline-none">
-          Build your six
-        </h1>
-        <p className="mt-3 max-w-xl">Mix, match, double up. Which six would you put in your fridge?</p>
-      </header>
+      <BuildIntro headingRef={introRef} />
 
       {asking && incoming ? (
         <div className="mt-6 lg:hidden">

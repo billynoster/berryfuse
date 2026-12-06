@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BagView } from "@/components/bag-view";
 import { commerceEnabled } from "@/config/features";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = privateMetadata({
   title: "Your bag",
   description: "Berry Fuse bag. Ordering is closed.",
-};
+});
 
 export default function BagPage() {
   if (!commerceEnabled) notFound();

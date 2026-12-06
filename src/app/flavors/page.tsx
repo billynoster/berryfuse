@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CampaignHero } from "@/components/campaign-hero";
 import { FlavorCard } from "@/components/flavor-card";
 import { products } from "@/lib/catalog";
+import { pageMetadata, publicPages } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Flavors",
-  description: "Six Berry Fuse sparkling pairings. Descriptions are provisional while the drinks are in development.",
-};
+export const metadata = pageMetadata(publicPages.flavors);
 
 const lineup = {
   src1920: "/hero/01-lineup-1920.webp",

@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { privateMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = privateMetadata({
   title: "Page not found",
-};
+  description: "Try the flavors, the six picker, or the story.",
+});
 
 export default function NotFound() {
   return (
