@@ -56,9 +56,10 @@ export async function renderPicksCard(slots: readonly string[], size: ShareSize 
   const flavor = fontFamily("--font-barlow", '"Arial Narrow", sans-serif');
   const sans = fontFamily("--font-dm-sans", "sans-serif");
   const titleSize = size === "wide" ? 64 : 72;
+  const footerSize = size === "wide" ? 48 : 56;
   await Promise.all([
     document.fonts.load(`600 ${titleSize}px ${flavor}`),
-    document.fonts.load(`700 28px ${sans}`),
+    document.fonts.load(`700 ${footerSize}px ${sans}`),
   ]).catch(() => undefined);
 
   const [logo, swirl, ...cans] = await Promise.all([
@@ -88,7 +89,14 @@ export async function renderPicksCard(slots: readonly string[], size: ShareSize 
   const titleY = logoY + logoHeight + (size === "wide" ? 48 : 64);
   ctx.fillText(cardTitle(slots.length), width / 2, titleY);
 
-  const footer = size === "wide" ? 168 : 220;
+  const lineGap = Math.round(footerSize * 1.35);
+  const swirlWidth = size === "wide" ? 56 : 72;
+  const handleY = height - 40 - footerSize / 2;
+  const siteY = handleY - lineGap;
+  const taglineY = siteY - lineGap;
+  const swirlHeight = swirlWidth * imageRatio(swirl, 156 / 174);
+  const swirlY = taglineY - footerSize / 2 - swirlHeight - 20;
+  const footer = height - swirlY + 12;
   const top = titleY + (size === "wide" ? 36 : 48);
   const margin = size === "wide" ? 72 : 48;
   const cells = shareCells(slots.length, {
@@ -111,15 +119,12 @@ export async function renderPicksCard(slots: readonly string[], size: ShareSize 
     ctx.restore();
   });
 
-  const swirlWidth = size === "wide" ? 48 : 56;
-  const swirlHeight = swirlWidth * imageRatio(swirl, 156 / 174);
-  const swirlY = height - footer + 8;
   ctx.drawImage(swirl, (width - swirlWidth) / 2, swirlY, swirlWidth, swirlHeight);
-  ctx.font = `700 ${size === "wide" ? 24 : 28}px ${sans}`;
+  ctx.font = `700 ${footerSize}px ${sans}`;
   ctx.fillStyle = INK;
-  ctx.fillText("Where flavors fuse.", width / 2, height - 96);
-  ctx.fillText("berryfuse.com", width / 2, height - 60);
-  ctx.fillText("@DrinkBerryFuse", width / 2, height - 28);
+  ctx.fillText("Where flavors fuse.", width / 2, taglineY);
+  ctx.fillText("berryfuse.com", width / 2, siteY);
+  ctx.fillText("@DrinkBerryFuse", width / 2, handleY);
 
   return canvasBlob(canvas);
 }

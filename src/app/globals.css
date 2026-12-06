@@ -30,7 +30,8 @@ body {
 }
 
 .btn-ink,
-.btn-ivory {
+.btn-ivory,
+.btn-line {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -45,6 +46,12 @@ body {
 .btn-ink {
   background: var(--ink);
   color: var(--ivory);
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 
 button.build-share:disabled {

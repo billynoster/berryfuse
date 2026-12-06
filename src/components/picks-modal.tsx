@@ -225,8 +225,13 @@ export function PicksModal({
     >
       <div className="picks-dialog-panel">
         <div className="flex justify-end">
-          <button type="button" className="inline-flex min-h-11 items-center px-1 font-bold" onClick={onClose}>
-            Close
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center text-[32px] leading-none"
+            aria-label="Close"
+            onClick={onClose}
+          >
+            <span aria-hidden="true">×</span>
           </button>
         </div>
         <h2 id={titleId} tabIndex={-1} className="text-[clamp(32px,4vw,44px)] outline-none">
@@ -275,9 +280,9 @@ export function PicksModal({
             ) : null}
             <div className="mt-6 grid gap-3">
               <button type="button" className="btn-ink" disabled={busy !== null} onClick={() => void shareNative()}>
-                {busy === "share" ? "Preparing…" : "Share my picks"}
+                {busy === "share" ? "Preparing…" : "Share with friends"}
               </button>
-              <button type="button" className="btn-ink" disabled={busy !== null} onClick={() => void download("portrait")}>
+              <button type="button" className="btn-line disabled:opacity-40" disabled={busy !== null} onClick={() => void download("portrait")}>
                 {busy === "download" ? "Preparing…" : "Download image"}
               </button>
               <button

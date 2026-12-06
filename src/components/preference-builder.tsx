@@ -312,8 +312,13 @@ function PreferenceForm({
       >
         <div className="build-sheet-panel">
           <div className="flex justify-end">
-            <button type="button" className="inline-flex min-h-11 items-center px-1 font-bold" onClick={() => setSheetOpen(false)}>
-              Close
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center text-[32px] leading-none"
+              aria-label="Close"
+              onClick={() => setSheetOpen(false)}
+            >
+              <span aria-hidden="true">×</span>
             </button>
           </div>
           <BuildSummary
