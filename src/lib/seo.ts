@@ -22,10 +22,10 @@ const orchardImage: ShareImage = {
 };
 
 const lineupImage: ShareImage = {
-  url: "/hero/01-lineup-1920.webp",
+  url: "/hero/flavors-beach-1920.webp",
   width: 1920,
   height: 1080,
-  alt: "Six Berry Fuse cans on cream steps. In front, left to right: Blackberry and Lime, Strawberry and Hibiscus, and Blueberry and Lemon. Behind them: Raspberry and Peach, Cranberry and Orange, and Black Cherry and Raspberry.",
+  alt: "Two people on a beach toasting with Blackberry and Lime and Strawberry and Hibiscus cans, beside a cooler holding Blueberry and Lemon, Raspberry and Peach, Cranberry and Orange, and Black Cherry and Raspberry.",
 };
 
 const motionImage: ShareImage = {

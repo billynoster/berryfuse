@@ -20,8 +20,8 @@ Berry Fuse pre-launch site. Paths are from the site root. Do not invent packagin
 | `public/products/transparent/{slug}.png` | interchange master | Not displayed. Kept beside the WebP |
 | `public/hero/home-lineup-1920.webp` | 1920×1080 | Homepage hero. Preloaded from 1024px up |
 | `public/hero/home-lineup-2880.webp` | 2880×1620 | Homepage hero, wider screens |
-| `public/hero/01-lineup-1920.webp` | 1920×1080 | Flavors page hero |
-| `public/hero/01-lineup-2880.webp` | 2880×1620 | Flavors page hero, wider screens |
+| `public/hero/flavors-beach-1920.webp` | 1920×1080 | Flavors page hero |
+| `public/hero/flavors-beach-2880.webp` | 2880×1620 | Flavors page hero, wider screens |
 | `public/hero/03-motion-1920.webp` | 1920×1080 | Our story hero |
 | `public/hero/03-motion-2880.webp` | 2880×1620 | Our story hero, wider screens |
 

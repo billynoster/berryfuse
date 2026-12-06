@@ -6,16 +6,16 @@ import { pageMetadata, publicPages } from "@/lib/seo";
 
 export const metadata = pageMetadata(publicPages.flavors);
 
-const lineup = {
-  src1920: "/hero/01-lineup-1920.webp",
-  src2880: "/hero/01-lineup-2880.webp",
-  alt: "Six Berry Fuse cans on cream steps. In front, left to right: Blackberry and Lime, Strawberry and Hibiscus, and Blueberry and Lemon. Behind them: Raspberry and Peach, Cranberry and Orange, and Black Cherry and Raspberry.",
+const flavorsBeach = {
+  src1920: "/hero/flavors-beach-1920.webp",
+  src2880: "/hero/flavors-beach-2880.webp",
+  alt: "Two people on a beach toasting with Blackberry and Lime and Strawberry and Hibiscus cans, beside a cooler holding Blueberry and Lemon, Raspberry and Peach, Cranberry and Orange, and Black Cherry and Raspberry.",
 };
 
 export default function FlavorsPage() {
   return (
     <div>
-      <CampaignHero image={lineup}>
+      <CampaignHero image={flavorsBeach}>
         <p className="text-[14px] leading-5 font-bold tracking-[0.18em]">THE LINEUP</p>
         <h1 className="mt-4">Meet the flavors</h1>
         <p className="mt-6">Six sparkling pairings, each with a personality of its own.</p>
