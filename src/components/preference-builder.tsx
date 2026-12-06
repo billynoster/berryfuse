@@ -406,7 +406,7 @@ function BuildSummary({
       </div>
       <button
         type="button"
-        className="btn-ink mt-4 w-full disabled:bg-transparent disabled:text-ink disabled:outline disabled:outline-2 disabled:outline-ink"
+        className="btn-ink build-share mt-4 w-full"
         disabled={!ready || asking}
         aria-describedby={noteId}
         onClick={onShare}
@@ -483,7 +483,7 @@ function ShareActions({ slots }: { slots: string[] }) {
       <div className="flex flex-wrap gap-3">
         <button
           type="button"
-          className="btn-ink"
+          className="btn-ink build-share"
           disabled={busy !== null}
           aria-busy={busy === "download" || undefined}
           onClick={() => void run("download")}

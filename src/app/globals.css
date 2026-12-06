@@ -47,10 +47,11 @@ body {
   color: var(--ivory);
 }
 
-.btn-ink:disabled {
+button.build-share:disabled {
   background: transparent;
   color: var(--ink);
   outline: 2px solid var(--ink);
+  opacity: 1;
 }
 
 .btn-ivory {
