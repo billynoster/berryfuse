@@ -51,7 +51,7 @@ export function SixPreview({ slots, size = "summary", onRemove, label = "Cans in
               <button
                 type="button"
                 className="pack-control flex min-h-11 w-full items-end justify-center"
-                aria-label={`Remove one ${product.name} from your six`}
+                aria-label={`Remove one ${product.name} from your picks`}
                 onClick={() => onRemove(index)}
               >
                 {can}

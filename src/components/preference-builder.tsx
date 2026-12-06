@@ -1,83 +1,123 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BuildFlavorCard } from "@/components/build-flavor-card";
 import { BuildIntro } from "@/components/build-intro";
-import { HonestForm } from "@/components/honest-form";
+import { PicksModal } from "@/components/picks-modal";
 import { SixPreview } from "@/components/six-preview";
 import { SwirlMark } from "@/components/swirl";
-import { submitFlavorPicks } from "@/lib/engagement";
 import { getProduct, packSize, products, slugs } from "@/lib/catalog";
-import { draftTotal, emptyDraft, increment, isExact, oneOfEach, type Draft } from "@/lib/pack";
+import { cleanCampaignValue } from "@/lib/preference-submission";
+import { parseMix } from "@/lib/pick-share";
+import { draftTotal, emptyDraft, increment, oneOfEach, type Draft } from "@/lib/pack";
 import {
   addPick,
+  canSharePicks,
+  draftFromOrder,
+  emptyPickMeta,
   getPicksSnapshot,
   getServerPicksSnapshot,
   orderFromCounts,
   padSlots,
+  parsePickMeta,
   parsePickOrder,
   parsePicks,
   removePick,
   removePickAt,
+  resolveSelectionMethod,
   selectionCount,
   selectionLabel,
   subscribePicks,
+  touchPickMeta,
+  usedOneOfEach,
   writePicks,
+  type PickMeta,
 } from "@/lib/picks";
 
 let focusIntroOnMount = false;
 
 function describe(next: Draft, verb: string): string {
   const total = draftTotal(next);
-  return `${verb} ${selectionCount(total, packSize)}. ${selectionLabel(total, packSize)}`;
+  return `${verb} ${selectionCount(total)}. ${selectionLabel(total, packSize)}`;
+}
+
+function campaignParam(value: string | null): string | null {
+  const cleaned = cleanCampaignValue(value);
+  return cleaned === "invalid" ? null : cleaned;
 }
 
 export function PreferenceBuilder() {
   const searchParams = useSearchParams();
   const flavor = searchParams.get("flavor") ?? "";
-  return <PreferenceForm key={flavor} flavor={flavor} />;
+  const mix = searchParams.get("mix") ?? "";
+  const referralSource = campaignParam(searchParams.get("utm_source") ?? searchParams.get("ref"));
+  const utmCampaign = campaignParam(searchParams.get("utm_campaign"));
+  return (
+    <PreferenceForm
+      key={`${flavor}|${mix}`}
+      flavor={flavor}
+      mix={mix}
+      referralSource={referralSource}
+      utmCampaign={utmCampaign}
+    />
+  );
 }
 
-function PreferenceForm({ flavor }: { flavor: string }) {
+function PreferenceForm({
+  flavor,
+  mix,
+  referralSource,
+  utmCampaign,
+}: {
+  flavor: string;
+  mix: string;
+  referralSource: string | null;
+  utmCampaign: string | null;
+}) {
   const router = useRouter();
   const raw = useSyncExternalStore(subscribePicks, getPicksSnapshot, getServerPicksSnapshot);
   const stored = parsePicks(raw, slugs, packSize);
   const storedOrder = parsePickOrder(raw, stored, slugs, packSize);
+  const storedMeta = parsePickMeta(raw);
   const [decision, setDecision] = useState<"idle" | "keep">("idle");
-  const [status, setStatus] = useState("");
   const [live, setLive] = useState("");
-  const [phase, setPhase] = useState<"edit" | "done">("edit");
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareSession, setShareSession] = useState(0);
   const [fullPulse, setFullPulse] = useState(0);
-  const submitted = useRef(false);
+  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID());
   const dialogRef = useRef<HTMLDialogElement>(null);
   const viewRef = useRef<HTMLButtonElement>(null);
   const introRef = useRef<HTMLHeadingElement>(null);
-  const doneRef = useRef<HTMLHeadingElement>(null);
   const sheetTitleId = useId();
 
+  const mixOrder = parseMix(mix);
   const known = slugs.includes(flavor);
   const storedTotal = draftTotal(stored);
   const asking = known && storedTotal > 0 && decision === "idle";
-  const usingStored = asking || decision === "keep" || !known || storedTotal > 0;
-  const draft = usingStored ? stored : increment(emptyDraft(slugs), flavor, packSize);
-  const order = usingStored ? storedOrder : orderFromCounts(draft, slugs);
+  const showMix = Boolean(mixOrder) && storedTotal === 0 && decision === "idle";
+  const usingFlavor = !showMix && known && storedTotal === 0 && decision === "idle";
+  const draft = showMix ? draftFromOrder(mixOrder ?? [], slugs) : usingFlavor ? increment(emptyDraft(slugs), flavor, packSize) : stored;
+  const order = showMix ? (mixOrder ?? []) : usingFlavor ? [flavor] : storedOrder;
+  const meta: PickMeta = showMix ? { origin: "shared", edited: false } : storedMeta;
   const slots = padSlots(order, packSize);
   const total = draftTotal(draft);
-  const ready = isExact(draft, packSize);
+  const ready = canSharePicks(total, packSize);
   const incoming = known ? getProduct(flavor) : undefined;
+  const selectionSignature = `${order.join("|")}|${resolveSelectionMethod(meta)}|${usedOneOfEach(meta)}`;
+  const [signedSelection, setSignedSelection] = useState(selectionSignature);
+  if (signedSelection !== selectionSignature) {
+    setSignedSelection(selectionSignature);
+    setIdempotencyKey(crypto.randomUUID());
+  }
 
   useEffect(() => {
-    if (phase === "done") {
-      doneRef.current?.focus();
-      return;
-    }
     if (focusIntroOnMount) {
       focusIntroOnMount = false;
       introRef.current?.focus();
     }
-  }, [phase]);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -116,11 +156,10 @@ function PreferenceForm({ flavor }: { flavor: string }) {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  function persist(next: Draft, nextOrder: string[], message: string) {
+  function persist(next: Draft, nextOrder: string[], message: string, nextMeta: PickMeta) {
     const nextTotal = draftTotal(next);
     if (total !== packSize && nextTotal === packSize) setFullPulse((value) => value + 1);
-    writePicks(next, nextOrder);
-    setStatus("");
+    writePicks(next, nextOrder, nextMeta);
     setDecision("keep");
     setLive(message);
   }
@@ -130,7 +169,7 @@ function PreferenceForm({ flavor }: { flavor: string }) {
     const next = addPick(draft, order, slug, packSize);
     if (next.draft === draft) return;
     const name = getProduct(slug)?.name ?? "can";
-    persist(next.draft, next.order, describe(next.draft, `Added one ${name}.`));
+    persist(next.draft, next.order, describe(next.draft, `Added one ${name}.`), touchPickMeta(meta));
   }
 
   function remove(slug: string) {
@@ -138,7 +177,7 @@ function PreferenceForm({ flavor }: { flavor: string }) {
     const next = removePick(draft, order, slug);
     if (next.draft === draft) return;
     const name = getProduct(slug)?.name ?? "can";
-    persist(next.draft, next.order, describe(next.draft, `Removed one ${name}.`));
+    persist(next.draft, next.order, describe(next.draft, `Removed one ${name}.`), touchPickMeta(meta));
   }
 
   function removeSlot(index: number) {
@@ -148,20 +187,19 @@ function PreferenceForm({ flavor }: { flavor: string }) {
     const next = removePickAt(draft, order, index);
     if (next.draft === draft) return;
     const name = getProduct(slug)?.name ?? "can";
-    persist(next.draft, next.order, describe(next.draft, `Removed one ${name}.`));
+    persist(next.draft, next.order, describe(next.draft, `Removed one ${name}.`), touchPickMeta(meta));
   }
 
   function chooseEach() {
     const next = oneOfEach(slugs, packSize);
-    persist(next, orderFromCounts(next, slugs), describe(next, "One of each."));
+    persist(next, orderFromCounts(next, slugs), describe(next, "One of each."), { origin: "preset", edited: false });
   }
 
   function startOver() {
     if (total === 0) return;
     focusIntroOnMount = false;
-    writePicks(emptyDraft(slugs));
+    writePicks(emptyDraft(slugs), [], emptyPickMeta());
     setDecision("keep");
-    setStatus("");
     setLive(describe(emptyDraft(slugs), "Cleared."));
     setSheetOpen(false);
     router.replace("/build");
@@ -175,30 +213,23 @@ function PreferenceForm({ flavor }: { flavor: string }) {
     if (!known) return;
     const next = increment(emptyDraft(slugs), flavor, packSize);
     const name = incoming?.berry ?? "this flavor";
-    persist(next, [flavor], describe(next, `Started with ${name}.`));
+    persist(next, [flavor], describe(next, `Started with ${name}.`), emptyPickMeta());
   }
 
   function share() {
-    if (submitted.current || !ready || asking) return;
-    submitted.current = true;
-    writePicks(draft, order);
-    const result = submitFlavorPicks();
-    dialogRef.current?.close();
-    setStatus(result.message);
-    setLive(result.message);
+    if (!ready || asking) return;
+    setShareSession((value) => value + 1);
     setSheetOpen(false);
-    setPhase("done");
+    setShareOpen(true);
   }
 
   function buildAnother() {
-    submitted.current = false;
     focusIntroOnMount = true;
-    writePicks(emptyDraft(slugs));
+    writePicks(emptyDraft(slugs), [], emptyPickMeta());
     setDecision("keep");
-    setStatus("");
-    setLive(`Cleared. ${selectionCount(0, packSize)}. ${selectionLabel(0, packSize)}`);
+    setLive(`Cleared. ${selectionCount(0)}. ${selectionLabel(0, packSize)}`);
     setSheetOpen(false);
-    setPhase("edit");
+    setShareOpen(false);
     router.replace("/build");
   }
 
@@ -206,17 +237,6 @@ function PreferenceForm({ flavor }: { flavor: string }) {
     asking && incoming ? (
       <ReplaceChoices name={incoming.name} berry={incoming.berry} onKeep={keepPicks} onStart={startWithFlavor} />
     ) : null;
-
-  if (phase === "done") {
-    return (
-      <BuildComplete
-        headingRef={doneRef}
-        slots={order.filter((slug): slug is string => Boolean(slug))}
-        status={status}
-        onAnother={buildAnother}
-      />
-    );
-  }
 
   return (
     <div>
@@ -270,11 +290,10 @@ function PreferenceForm({ flavor }: { flavor: string }) {
             <SixPreview slots={slots} size="bar" />
           </div>
           <p className="min-w-0 flex-1 text-[15px] leading-5 font-bold tabular-nums">
-            {total} of {packSize}
-            <span className="sr-only"> selected</span>
+            {selectionCount(total)}
           </p>
           <button ref={viewRef} type="button" className="btn-ink shrink-0 px-3 text-[14px] sm:px-5 sm:text-[16px]" onClick={() => setSheetOpen(true)}>
-            View my six
+            View my picks
           </button>
         </div>
       </div>
@@ -316,6 +335,19 @@ function PreferenceForm({ flavor }: { flavor: string }) {
           />
         </div>
       </dialog>
+
+      <PicksModal
+        key={shareSession}
+        open={shareOpen}
+        order={order}
+        method={resolveSelectionMethod(meta)}
+        usedPreset={usedOneOfEach(meta)}
+        idempotencyKey={idempotencyKey}
+        referralSource={referralSource}
+        utmCampaign={utmCampaign}
+        onClose={() => setShareOpen(false)}
+        onAnother={buildAnother}
+      />
     </div>
   );
 }
@@ -376,12 +408,12 @@ function BuildSummary({
     <div>
       <div className="flex items-center justify-between gap-3">
         <h2 id={headingId} className="text-[40px]">
-          Your six
+          Your picks
         </h2>
         <SwirlMark key={fullPulse} className={`h-9 w-9 ${fullPulse > 0 ? "build-swirl-spin" : ""}`} />
       </div>
-      <p className="mt-3 font-bold tabular-nums">{selectionCount(total, packSize)}</p>
-      <p className="mt-1">{selectionLabel(total, packSize)}</p>
+      {total > 0 ? <p className="mt-3 font-bold tabular-nums">{selectionCount(total)}</p> : null}
+      <p className={total > 0 ? "mt-1" : "mt-3"}>{selectionLabel(total, packSize)}</p>
       {choices ? <div className="mt-4">{choices}</div> : null}
       <div className="mt-4">
         <SixPreview slots={slots} onRemove={asking ? undefined : onRemove} />
@@ -409,94 +441,7 @@ function BuildSummary({
         Share my picks
       </button>
       <p id={noteId} className="mt-3">
-        Help us shape our first release. No purchase or reservation required.
-      </p>
-    </div>
-  );
-}
-
-function BuildComplete({
-  slots,
-  status,
-  onAnother,
-  headingRef,
-}: {
-  slots: string[];
-  status: string;
-  onAnother: () => void;
-  headingRef: RefObject<HTMLHeadingElement | null>;
-}) {
-  const emailTitleId = useId();
-  return (
-    <div className="build-intro max-w-3xl">
-      <h1 ref={headingRef} tabIndex={-1} className="outline-none">
-        {"That's your six!"}
-      </h1>
-      <p className="mt-4 max-w-xl">Thanks for helping us shape the Berry Fuse lineup.</p>
-      <p className="mt-4 max-w-xl" role="status">
-        {status}
-      </p>
-      <div className="mt-8 max-w-xl">
-        <SixPreview slots={slots} size="done" label="Your six" />
-      </div>
-      <ShareActions slots={slots} />
-      <button type="button" className="mt-4 inline-flex min-h-11 items-center font-bold underline" onClick={onAnother}>
-        Build another
-      </button>
-      <section className="mt-10 border-t-2 border-ink/20 pt-8" aria-labelledby={emailTitleId}>
-        <h2 id={emailTitleId} className="text-[clamp(32px,4vw,48px)]">
-          Be first to get a taste.
-        </h2>
-        <p className="mt-3 max-w-xl">Launch notes are separate from these flavor picks.</p>
-        <HonestForm intent="launch" />
-      </section>
-    </div>
-  );
-}
-
-function ShareActions({ slots }: { slots: string[] }) {
-  const [busy, setBusy] = useState<null | "download" | "share">(null);
-  const [note, setNote] = useState("");
-
-  async function run(kind: "download" | "share") {
-    if (busy || slots.length !== packSize) return;
-    setBusy(kind);
-    setNote("");
-    try {
-      const card = await import("@/lib/share-card");
-      if (kind === "download") await card.downloadSixCard(slots);
-      else await card.shareSixCard(slots);
-    } catch {
-      setNote("The image could not be created.");
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  return (
-    <div className="mt-6">
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          className="btn-ink build-share"
-          disabled={busy !== null}
-          aria-busy={busy === "download" || undefined}
-          onClick={() => void run("download")}
-        >
-          {busy === "download" ? "Preparing…" : "Download my six"}
-        </button>
-        <button
-          type="button"
-          className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-ink px-5 text-[16px] font-bold disabled:opacity-40"
-          disabled={busy !== null}
-          aria-busy={busy === "share" || undefined}
-          onClick={() => void run("share")}
-        >
-          {busy === "share" ? "Preparing…" : "Share"}
-        </button>
-      </div>
-      <p className="mt-3" role="status">
-        {note}
+        Help us decide which flavors to make first.
       </p>
     </div>
   );

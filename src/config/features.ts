@@ -1,8 +1,9 @@
 /**
  * Public switches for the pre-launch site.
  * Ecommerce modules stay in the repo and render only when `commerceEnabled` is true.
- * Launch addresses are stored by POST /api/launch in Firestore. No key belongs in this file.
- * Flavor votes and the contact and retail inboxes stay closed.
+ * Launch addresses are stored by POST /api/launch in Firestore.
+ * Flavor preferences are stored by POST /api/picks in Firestore.
+ * No key belongs in this file. The contact and retail inboxes stay closed.
  */
 export const commerceEnabled = false;
 

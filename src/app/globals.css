@@ -265,6 +265,41 @@ button.build-share:disabled {
   padding: 0.25rem 1rem calc(1rem + env(safe-area-inset-bottom));
 }
 
+.picks-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.picks-dialog[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+}
+
+.picks-dialog::backdrop {
+  background: rgb(73 12 50 / 0.4);
+}
+
+.picks-dialog-panel {
+  width: 100%;
+  max-height: min(92dvh, 900px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-top: 2px solid var(--ink);
+  background: var(--ivory);
+  color: var(--ink);
+  padding: 0.75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+
 @media (min-width: 640px) {
   .build-can-card {
     height: 184px;
@@ -292,6 +327,18 @@ button.build-share:disabled {
 
   .build-bar {
     display: none;
+  }
+
+  .picks-dialog[open] {
+    place-items: center;
+    padding: 1.5rem;
+  }
+
+  .picks-dialog-panel {
+    width: min(560px, calc(100vw - 3rem));
+    max-height: min(90dvh, 840px);
+    border: 2px solid var(--ink);
+    padding-bottom: 1.25rem;
   }
 }
 

@@ -20,8 +20,8 @@ const questions = [
     a: "Use Notify me at launch on the homepage. Your address is stored for launch updates. Each note will include a way to unsubscribe.",
   },
   {
-    q: "What happens when I build a six?",
-    a: "The selection stays in this browser. It is not sent to Berry Fuse, and it does not reserve a product.",
+    q: "What happens when I share my picks?",
+    a: "You can choose one to six cans. Submitting stores those flavor preferences. An email is stored only if you join the waitlist. It does not reserve a product or send a message.",
   },
 ];
 

@@ -5,6 +5,13 @@ service cloud.firestore {
   //   createdAt: timestamp
   //   source: "site-form"
   //
+  // Collection: preferenceSubmissions/{idempotencyKey}
+  //   submissionId, createdAt, flavorQuantities, selectionOrder, totalCans,
+  //   distinctFlavors, firstSelectedFlavor, isFullPack, usedOneOfEach,
+  //   selectionMethod, waitlistOptIn, referralSource, utmCampaign,
+  //   lineupVersion, idempotencyKey
+  //   subscriberEmail: only when waitlistOptIn is true
+  //
   // Cloud Run writes these with the Admin SDK, which bypasses security rules.
   // Clients have no Firebase config. Every client read and write stays denied.
   match /databases/{database}/documents {

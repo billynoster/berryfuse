@@ -2,16 +2,57 @@ import { decrement, draftTotal, emptyDraft, increment, type Draft } from "@/lib/
 
 export const PICKS_KEY = "berry-fuse-picks-v1";
 
-export function selectionCount(total: number, size: number): string {
-  return `${total} of ${size} selected`;
+export type PickOrigin = "manual" | "preset" | "shared";
+
+export type PickMeta = {
+  origin: PickOrigin;
+  edited: boolean;
+};
+
+export type SelectionMethod = "manual" | "preset" | "modified preset" | "shared";
+
+export function selectionCount(total: number): string {
+  if (total === 1) return "1 can selected";
+  return `${total} cans selected`;
 }
 
 export function selectionLabel(total: number, size: number): string {
   if (total <= 0) return "Pick your first flavor.";
-  const remaining = size - total;
-  if (remaining > 1) return `${remaining} more to go.`;
-  if (remaining === 1) return "One more to go!";
-  return size === 6 ? "Looking good. Your six is ready!" : `Looking good. Your ${size} is ready!`;
+  if (total === 1) return "You've picked a favorite!";
+  if (total >= size) return size === 6 ? "Your six is ready!" : `Your ${size} is ready!`;
+  return "Looking good! Add more or share your picks.";
+}
+
+/** Share opens once there is at least one can, and the plus control stops at the pack size. */
+export function canSharePicks(total: number, size: number): boolean {
+  return total >= 1 && total <= size;
+}
+
+export function modalHeadline(total: number): string {
+  if (total === 1) return "You've got a favorite!";
+  if (total === 2) return "A perfect pair!";
+  if (total >= 6) return "Your six looks good!";
+  return "Your picks look good!";
+}
+
+export function emptyPickMeta(): PickMeta {
+  return { origin: "manual", edited: false };
+}
+
+export function touchPickMeta(meta: PickMeta): PickMeta {
+  if (meta.origin === "manual") return emptyPickMeta();
+  return { origin: meta.origin, edited: true };
+}
+
+export function resolveSelectionMethod(meta: PickMeta): SelectionMethod {
+  if (meta.origin === "preset" && meta.edited) return "modified preset";
+  if (meta.origin === "preset") return "preset";
+  if (meta.origin === "shared" && !meta.edited) return "shared";
+  return "manual";
+}
+
+export function usedOneOfEach(meta: PickMeta): boolean {
+  return meta.origin === "preset";
 }
 
 export function parsePicks(raw: string | null, slugs: readonly string[], packSize: number): Draft {
@@ -88,9 +129,40 @@ export function padSlots(order: readonly string[], packSize: number): Array<stri
   return slots;
 }
 
-export function serializePicks(draft: Draft, order?: readonly string[]): string {
-  const payload: { version: 1; counts: Draft; order?: string[] } = { version: 1, counts: draft };
+export function draftFromOrder(order: readonly string[], catalog: readonly string[]): Draft {
+  const draft = emptyDraft(catalog);
+  for (const slug of order) {
+    if (slug in draft) draft[slug] += 1;
+  }
+  return draft;
+}
+
+export function parsePickMeta(raw: string | null): PickMeta {
+  const fallback = emptyPickMeta();
+  if (!raw) return fallback;
+  let data: unknown;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+  if (!data || typeof data !== "object") return fallback;
+  const origin = (data as { origin?: unknown }).origin;
+  const edited = (data as { edited?: unknown }).edited;
+  if (origin !== "manual" && origin !== "preset" && origin !== "shared") return fallback;
+  return { origin, edited: edited === true };
+}
+
+export function serializePicks(draft: Draft, order?: readonly string[], meta?: PickMeta): string {
+  const payload: { version: 1; counts: Draft; order?: string[]; origin?: PickOrigin; edited?: boolean } = {
+    version: 1,
+    counts: draft,
+  };
   if (order && sameMultiset(draft, order)) payload.order = [...order];
+  if (meta) {
+    payload.origin = meta.origin;
+    payload.edited = meta.edited;
+  }
   return JSON.stringify(payload);
 }
 
@@ -164,8 +236,8 @@ export function getServerPicksSnapshot(): string {
   return "";
 }
 
-export function writePicks(draft: Draft, order?: readonly string[]): void {
-  const raw = serializePicks(draft, order);
+export function writePicks(draft: Draft, order?: readonly string[], meta?: PickMeta): void {
+  const raw = serializePicks(draft, order, meta);
   try {
     window.localStorage.setItem(PICKS_KEY, raw);
   } catch {

@@ -35,7 +35,7 @@ function defaultFirestore(): Firestore {
   return getFirestore(firebaseApp());
 }
 
-function firebaseApp(): App {
+export function firebaseApp(): App {
   const existing = getApps()[0];
   if (existing) return existing;
   return initializeApp({

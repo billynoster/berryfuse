@@ -19,14 +19,14 @@ Open http://localhost:3000. `npm run dev` starts the development server.
 
 - Browse six flavors at `/flavors`. `/shop` redirects there.
 - Open a flavor and add it to Build your six. An existing selection asks before it is replaced.
-- Pick six cans on `/build`, including repeats. Share stays disabled until the count is exactly six.
+- Choose one to six cans on `/build`, including repeats. Share stays disabled until there is at least one can.
 - Read the story, FAQ, contact, retail, and privacy pages.
 
-Flavor picks stay in this browser under `berry-fuse-picks-v1`. They are not sent. Notify me at launch POSTs to `/api/launch` and stores one Firestore document per address in `launchSignups`. Contact and retail forms still explain that nothing is saved.
+An unfinished selection stays in this browser under `berry-fuse-picks-v1`. Submitting picks POSTs to `/api/picks` and stores one Firestore document per submission in `preferenceSubmissions`. Joining the waitlist POSTs to `/api/launch` and stores one document per address in `launchSignups`. Contact and retail forms still explain that nothing is saved.
 
 ## Configuration
 
-`src/config/features.ts` holds `commerceEnabled`, the launch list, the preference poll, and the contact and retail inboxes. Commerce, flavor votes, and the contact and retail inboxes stay off. The launch list is stored by Cloud Run in Firestore with Application Default Credentials. Do not commit a service account key.
+`src/config/features.ts` holds `commerceEnabled`, the launch list, and the contact and retail inboxes. Commerce and the contact and retail inboxes stay off. The launch list and flavor preference submissions are stored by Cloud Run in Firestore with Application Default Credentials. Do not commit a service account key.
 
 Merchant fields live in `src/config/commerce.ts`. Leave `priceCents`, `size`, `inventory`, and `priceId` null until they are real. There is no checkout key. Currency defaults to `USD`. `packSize` is `6`.
 
@@ -41,7 +41,7 @@ Colors and flavor names come from `src/data/tokens.json`. Asset gaps are listed 
 ## Still needed before launch
 
 - A daylight story still, a six-pack carrier, and an Open Graph image. Transparent cans and the three campaign heroes are already in `public/`
-- Sending launch notes (the address is stored; this site does not send mail), a preference-vote backend, and a retailer inbox
+- Sending launch notes (the address is stored; this site does not send mail) and a retailer inbox
 - Final formulas and label copy
 - Sellable SKUs, can size, inventory, prices, and price IDs
 - Fulfillment, tax, shipping, policies, and a checkout provider

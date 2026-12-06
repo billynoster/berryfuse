@@ -61,7 +61,7 @@ export const publicPages = {
   build: {
     path: "/build",
     title: "Build your six",
-    description: "Mix, match, and double up. Pick six Berry Fuse cans. This does not place an order.",
+    description: "Choose up to six Berry Fuse cans. This does not place an order.",
     image: homeLineupImage,
   },
   story: {

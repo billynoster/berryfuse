@@ -3,6 +3,7 @@ import { slugs } from "@/lib/catalog";
 import { emptyDraft, increment } from "@/lib/pack";
 import {
   addPick,
+  canSharePicks,
   parsePickOrder,
   parsePicks,
   removePickAt,
@@ -12,18 +13,35 @@ import {
 } from "@/lib/picks";
 
 describe("flavor picks", () => {
-  it("describes progress without treating six as an order", () => {
-    expect(selectionCount(0, 6)).toBe("0 of 6 selected");
+  it("describes one to six picks and keeps share disabled at zero", () => {
+    expect(selectionCount(0)).toBe("0 cans selected");
+    expect(selectionCount(1)).toBe("1 can selected");
+    expect(selectionCount(3)).toBe("3 cans selected");
     expect(selectionLabel(0, 6)).toBe("Pick your first flavor.");
-    expect(selectionLabel(1, 6)).toBe("5 more to go.");
-    expect(selectionLabel(4, 6)).toBe("2 more to go.");
-    expect(selectionLabel(5, 6)).toBe("One more to go!");
-    expect(selectionLabel(6, 6)).toBe("Looking good. Your six is ready!");
+    expect(selectionLabel(1, 6)).toBe("You've picked a favorite!");
+    expect(selectionLabel(2, 6)).toBe("Looking good! Add more or share your picks.");
+    expect(selectionLabel(5, 6)).toBe("Looking good! Add more or share your picks.");
+    expect(selectionLabel(6, 6)).toBe("Your six is ready!");
+    expect(canSharePicks(0, 6)).toBe(false);
+    expect(canSharePicks(1, 6)).toBe(true);
+    expect(canSharePicks(6, 6)).toBe(true);
+    expect(canSharePicks(7, 6)).toBe(false);
     for (let total = 0; total <= 6; total += 1) {
-      const text = `${selectionCount(total, 6)} ${selectionLabel(total, 6)}`.toLowerCase();
+      const text = `${selectionCount(total)} ${selectionLabel(total, 6)}`.toLowerCase();
       expect(text).not.toContain("preview only");
       expect(text).not.toContain("vintage orchard");
     }
+  });
+
+  it("stops at six cans and allows duplicates", () => {
+    let state = { draft: emptyDraft(slugs), order: [] as string[] };
+    for (let count = 0; count < 6; count += 1) {
+      state = addPick(state.draft, state.order, "blackberry-lime", 6);
+    }
+    expect(state.order).toEqual(Array.from({ length: 6 }, () => "blackberry-lime"));
+    const stopped = addPick(state.draft, state.order, "strawberry-hibiscus", 6);
+    expect(stopped.draft).toBe(state.draft);
+    expect(stopped.order).toEqual(state.order);
   });
 
   it("drops invalid stored picks and keeps a valid six", () => {

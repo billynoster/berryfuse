@@ -12,7 +12,7 @@ export function BuildIntro({ headingRef }: BuildIntroProps) {
       <h1 ref={headingRef} tabIndex={-1} className="mt-2 outline-none">
         Build your six
       </h1>
-      <p className="mt-3 max-w-xl">Mix, match, double up. Which six would you put in your fridge?</p>
+      <p className="mt-3 max-w-xl">Pick a favorite, mix and match, or try one of each. Choose up to six cans.</p>
     </header>
   );
 }
