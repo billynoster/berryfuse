@@ -9,10 +9,10 @@ import { pageMetadata, publicPages } from "@/lib/seo";
 
 export const metadata = pageMetadata(publicPages.home);
 
-const orchard = {
-  src1920: "/hero/02-orchard-1920.webp",
-  src2880: "/hero/02-orchard-2880.webp",
-  alt: "Three chilled Berry Fuse cans with fruit at their feet: Blackberry and Lime with blackberries and lime, Strawberry and Hibiscus with strawberries and a hibiscus flower, and Blueberry and Lemon with blueberries and lemon.",
+const homeLineup = {
+  src1920: "/hero/home-lineup-1920.webp",
+  src2880: "/hero/home-lineup-2880.webp",
+  alt: "Six chilled Berry Fuse cans with fruit at their feet under a flowering branch: Blackberry and Lime, Strawberry and Hibiscus, Blueberry and Lemon, Raspberry and Peach, Cranberry and Orange, and Black Cherry and Raspberry.",
 };
 
 const orchardTrio = ["blackberry-lime", "strawberry-hibiscus", "blueberry-lemon"] as const;
@@ -42,7 +42,7 @@ export default function HomePage() {
   return (
     <>
       <CampaignHero
-        image={orchard}
+        image={homeLineup}
         preload
         narrow={
           <ul className="grid grid-cols-3 items-end gap-3">

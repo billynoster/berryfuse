@@ -18,8 +18,8 @@ Berry Fuse pre-launch site. Paths are from the site root. Do not invent packagin
 | `public/products/vintage-orchard.webp` | 1774×887 | Earlier lineup reference. Not used as a hero |
 | `public/products/transparent/{slug}.webp` | 500×1120, alpha | Cards, flavor pages, the poll, and the narrow homepage row |
 | `public/products/transparent/{slug}.png` | interchange master | Not displayed. Kept beside the WebP |
-| `public/hero/02-orchard-1920.webp` | 1920×1080 | Homepage hero. Preloaded from 1024px up |
-| `public/hero/02-orchard-2880.webp` | 2880×1620 | Homepage hero, wider screens |
+| `public/hero/home-lineup-1920.webp` | 1920×1080 | Homepage hero. Preloaded from 1024px up |
+| `public/hero/home-lineup-2880.webp` | 2880×1620 | Homepage hero, wider screens |
 | `public/hero/01-lineup-1920.webp` | 1920×1080 | Flavors page hero |
 | `public/hero/01-lineup-2880.webp` | 2880×1620 | Flavors page hero, wider screens |
 | `public/hero/03-motion-1920.webp` | 1920×1080 | Our story hero |
@@ -27,7 +27,7 @@ Berry Fuse pre-launch site. Paths are from the site root. Do not invent packagin
 
 The studio WebPs stay in `public/products/cans/`. They are not placed on flavor colors. The transparent WebPs are the cans on cards, detail pages, and the poll. PNG files are the interchange masters and are not requested by the pages.
 
-Homepage copy sits in the open left of the orchard photo. Fruit in that photo begins near 33% of the width, so the text column is 32% and lines up with the page grid.
+Homepage copy sits in the open left of the lineup photo. The text column is 32% and lines up with the page grid.
 
 Until those files exist, each placement keeps an empty slot with `data-can-slot` set to the WebP path. Flavor-colored panels stand in on the hero and the build-your-six band. They are not can illustrations.
 

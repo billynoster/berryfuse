@@ -8,7 +8,7 @@ export type CampaignHeroImage = {
 
 type CampaignHeroProps = {
   image: CampaignHeroImage;
-  /** Preload this plate only. Homepage orchard uses this. */
+  /** Preload this plate only. Homepage lineup uses this. */
   preload?: boolean;
   children: ReactNode;
   /** Shown under the copy on small screens instead of the campaign photo. */
