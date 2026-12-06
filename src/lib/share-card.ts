@@ -55,10 +55,10 @@ export async function renderSixCard(slots: readonly string[]): Promise<Blob> {
     document.fonts.load(`700 28px ${sans}`),
   ]).catch(() => undefined);
 
-  const [logo, swirl, orchard, ...cans] = await Promise.all([
+  const [logo, swirl, lineup, ...cans] = await Promise.all([
     loadImage("/brand/H2.svg"),
     loadImage("/brand/Swirl.svg"),
-    loadImage("/hero/02-orchard-1920.webp"),
+    loadImage("/hero/home-lineup-1920.webp"),
     ...products.map((product) => loadImage(product!.cutout!.src)),
   ]);
 
@@ -70,12 +70,12 @@ export async function renderSixCard(slots: readonly string[]): Promise<Blob> {
 
   ctx.fillStyle = IVORY;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  // Upper-left orchard light, cropped before the lineup cans and the fruit.
-  ctx.drawImage(orchard, 0, 0, 700, 420, 0, 0, WIDTH, 460);
+  // Upper-left light from the homepage lineup, cropped before the cans and the fruit.
+  ctx.drawImage(lineup, 0, 0, 700, 420, 0, 0, WIDTH, 460);
   ctx.fillStyle = "rgba(255, 246, 231, 0.28)";
   ctx.fillRect(0, 0, WIDTH, 460);
   // Blossom corner. The source crop stays above the lineup cans.
-  ctx.drawImage(orchard, 1320, 0, 600, 110, WIDTH - 540, 0, 540, 100);
+  ctx.drawImage(lineup, 1320, 0, 600, 110, WIDTH - 540, 0, 540, 100);
 
   const logoWidth = 260;
   const logoHeight = logoWidth * imageRatio(logo, 321 / 512);

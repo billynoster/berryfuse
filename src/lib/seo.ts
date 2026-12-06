@@ -14,11 +14,11 @@ export type ShareImage = {
   height: number;
 };
 
-const orchardImage: ShareImage = {
-  url: "/hero/02-orchard-1920.webp",
+const homeLineupImage: ShareImage = {
+  url: "/hero/home-lineup-1920.webp",
   width: 1920,
   height: 1080,
-  alt: "Three chilled Berry Fuse cans with fruit at their feet: Blackberry and Lime with blackberries and lime, Strawberry and Hibiscus with strawberries and a hibiscus flower, and Blueberry and Lemon with blueberries and lemon.",
+  alt: "Six chilled Berry Fuse cans with fruit at their feet under a flowering branch: Blackberry and Lime, Strawberry and Hibiscus, Blueberry and Lemon, Raspberry and Peach, Cranberry and Orange, and Black Cherry and Raspberry.",
 };
 
 const lineupImage: ShareImage = {
@@ -50,7 +50,7 @@ export const publicPages = {
     title: "Berry Fuse",
     absoluteTitle: true,
     description: "Six sparkling flavor pairings. One refreshingly simple idea. Coming soon from Berry Fuse.",
-    image: orchardImage,
+    image: homeLineupImage,
   },
   flavors: {
     path: "/flavors",
@@ -62,7 +62,7 @@ export const publicPages = {
     path: "/build",
     title: "Build your six",
     description: "Mix, match, and double up. Pick six Berry Fuse cans. This does not place an order.",
-    image: orchardImage,
+    image: homeLineupImage,
   },
   story: {
     path: "/story",
@@ -74,25 +74,25 @@ export const publicPages = {
     path: "/faq",
     title: "FAQ",
     description: "Questions about Berry Fuse while the drinks are still in development.",
-    image: orchardImage,
+    image: homeLineupImage,
   },
   contact: {
     path: "/contact",
     title: "Contact",
     description: "Contact Berry Fuse. Messages are not being collected yet.",
-    image: orchardImage,
+    image: homeLineupImage,
   },
   retail: {
     path: "/retail",
     title: "Retail inquiries",
     description: "Retail inquiries for Berry Fuse. Messages are not being collected yet.",
-    image: orchardImage,
+    image: homeLineupImage,
   },
   privacy: {
     path: "/privacy",
     title: "Privacy",
     description: "What this Berry Fuse site stores, and what it does not.",
-    image: orchardImage,
+    image: homeLineupImage,
   },
 } as const satisfies Record<string, PublicPage>;
 
