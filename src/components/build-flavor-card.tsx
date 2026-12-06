@@ -46,7 +46,7 @@ export function BuildFlavorCard({
       ) : (
         <div className="build-can build-can-card" data-can-slot={product.cutoutFile} />
       )}
-      <div className="mt-auto pt-6 lg:pt-8">
+      <div className="mt-auto pt-3 lg:pt-4">
         <p className="text-center font-flavor text-[22px] leading-[0.95] sm:text-[26px] lg:text-[30px]">
           <span className="block">{product.berry}</span>
           <span className="block">+ {product.partner}</span>

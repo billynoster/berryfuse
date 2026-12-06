@@ -406,7 +406,7 @@ function BuildSummary({
       </div>
       <button
         type="button"
-        className="btn-ink build-share mt-4 w-full"
+        className="btn-ink build-share mx-1 mt-4 w-[calc(100%-0.5rem)]"
         disabled={!ready || asking}
         aria-describedby={noteId}
         onClick={onShare}
