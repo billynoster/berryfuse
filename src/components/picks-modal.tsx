@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { HonestForm } from "@/components/honest-form";
 import { SwirlMark } from "@/components/swirl";
 import { getProduct, slugs } from "@/lib/catalog";
 import { readLaunchSignupResult, validateLaunchEmail } from "@/lib/launch-signup";
-import { cardTitle, mixUrl, SHARE_TEXT } from "@/lib/pick-share";
+import { cardTitle, mixUrl, SHARE_TEXT, type ShareSize } from "@/lib/pick-share";
 import { draftFromOrder, modalHeadline, type SelectionMethod } from "@/lib/picks";
 import {
   EMAIL_REQUIRED_FOR_WAITLIST,
@@ -26,6 +26,12 @@ type PicksModalProps = {
   onAnother: () => void;
 };
 
+const DOWNLOADS: { size: ShareSize; label: string }[] = [
+  { size: "portrait", label: "Instagram post — 4:5 (1080×1350)" },
+  { size: "story", label: "Instagram Story — 9:16 (1080×1920)" },
+  { size: "wide", label: "Landscape — 16:9 (1920×1080)" },
+];
+
 type Phase = "review" | "submitting" | "saved";
 type WaitlistState = "skipped" | "saved" | "failed";
 
@@ -43,6 +49,7 @@ export function PicksModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const emailId = useId();
+  const menuId = useId();
   const [phase, setPhase] = useState<Phase>("review");
   const [optIn, setOptIn] = useState(false);
   const [email, setEmail] = useState("");
@@ -51,8 +58,31 @@ export function PicksModal({
   const [note, setNote] = useState("");
   const [preview, setPreview] = useState("");
   const [busy, setBusy] = useState<null | "share" | "download" | "story" | "wide" | "copy" | "waitlist">(null);
+  const [downloadOpen, setDownloadOpen] = useState(false);
+  const downloadRef = useRef<HTMLDivElement>(null);
   const submitLock = useRef(false);
   const savedEmail = useRef("");
+
+  useEffect(() => {
+    if (!downloadOpen) return;
+    const root = downloadRef.current;
+    root?.querySelector<HTMLButtonElement>("[role=menuitem]")?.focus();
+    function onPointer(event: PointerEvent) {
+      if (!root?.contains(event.target as Node)) setDownloadOpen(false);
+    }
+    function onKey(event: globalThis.KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      setDownloadOpen(false);
+    }
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey, true);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey, true);
+    };
+  }, [downloadOpen]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -157,8 +187,9 @@ export function PicksModal({
     if (joined) setWaitlist("saved");
   }
 
-  async function download(size: "portrait" | "story" | "wide") {
+  async function download(size: ShareSize) {
     if (busy) return;
+    setDownloadOpen(false);
     setBusy(size === "portrait" ? "download" : size);
     setNote("");
     try {
@@ -168,6 +199,22 @@ export function PicksModal({
       setNote("The image could not be created.");
     } finally {
       setBusy(null);
+    }
+  }
+
+  function onDownloadMenuKey(event: KeyboardEvent<HTMLDivElement>) {
+    const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("[role=menuitem]")];
+    const index = items.indexOf(document.activeElement as HTMLButtonElement);
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const next = event.key === "ArrowDown" ? index + 1 : index - 1;
+      items[(next + items.length) % items.length]?.focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      items[0]?.focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      items[items.length - 1]?.focus();
     }
   }
 
@@ -282,25 +329,40 @@ export function PicksModal({
               <button type="button" className="btn-ink" disabled={busy !== null} onClick={() => void shareNative()}>
                 {busy === "share" ? "Preparing…" : "Share with friends"}
               </button>
-              <button type="button" className="btn-line disabled:opacity-40" disabled={busy !== null} onClick={() => void download("portrait")}>
-                {busy === "download" ? "Preparing…" : "Download image"}
-              </button>
-              <button
-                type="button"
-                className="inline-flex min-h-11 items-center justify-center font-bold underline disabled:opacity-40"
-                disabled={busy !== null}
-                onClick={() => void download("story")}
-              >
-                {busy === "story" ? "Preparing…" : "Download story size"}
-              </button>
-              <button
-                type="button"
-                className="inline-flex min-h-11 items-center justify-center font-bold underline disabled:opacity-40"
-                disabled={busy !== null}
-                onClick={() => void download("wide")}
-              >
-                {busy === "wide" ? "Preparing…" : "Download wide size"}
-              </button>
+              <div ref={downloadRef}>
+                <button
+                  type="button"
+                  className="btn-line w-full disabled:opacity-40"
+                  aria-expanded={downloadOpen}
+                  aria-haspopup="menu"
+                  aria-controls={downloadOpen ? menuId : undefined}
+                  disabled={busy !== null}
+                  onClick={() => setDownloadOpen((value) => !value)}
+                >
+                  {busy === "download" || busy === "story" || busy === "wide" ? "Preparing…" : "Download image"}
+                </button>
+                {downloadOpen ? (
+                  <div
+                    id={menuId}
+                    role="menu"
+                    aria-label="Download image"
+                    className="download-menu mt-2"
+                    onKeyDown={onDownloadMenuKey}
+                  >
+                    {DOWNLOADS.map((item) => (
+                      <button
+                        key={item.size}
+                        type="button"
+                        role="menuitem"
+                        className="flex min-h-11 w-full items-center px-3 text-left text-[16px] leading-6 font-bold"
+                        onClick={() => void download(item.size)}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
               <button
                 type="button"
                 className="inline-flex min-h-11 items-center justify-center font-bold underline disabled:opacity-40"
