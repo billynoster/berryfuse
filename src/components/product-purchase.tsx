@@ -31,7 +31,7 @@ export function ProductPurchase({ product }: { product: Product }) {
     <div className="mt-8 max-w-xl">
       <p className="text-[16px] leading-[22px] font-bold">{unit}</p>
       {product.size ? <p className="mt-2">{product.size}</p> : null}
-      <p className="mt-2">Preview only. Nothing is charged.</p>
+      <p className="mt-2">Nothing is charged.</p>
 
       <fieldset className="mt-8 border-0 p-0">
         <legend className="text-[16px] leading-[22px] font-bold">Pack selection</legend>

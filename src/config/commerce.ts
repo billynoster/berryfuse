@@ -1,5 +1,5 @@
 /**
- * Example merchant configuration for the Vintage Orchard preview.
+ * Merchant configuration. Prices stay empty until they are real.
  * Prices, sizes, inventory, and hosted price ids stay empty until they are real.
  * Do not put checkout secrets in this file. Payments are not enabled.
  *

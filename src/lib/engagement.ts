@@ -1,9 +1,4 @@
-import {
-  contactInboxReady,
-  launchListReady,
-  preferencePollReady,
-  retailerInboxReady,
-} from "@/config/features";
+import { contactInboxReady, preferencePollReady, retailerInboxReady } from "@/config/features";
 
 export type EngagementResult = {
   ok: false;
@@ -15,25 +10,6 @@ const NOT_SAVED = "Nothing was saved.";
 
 export function isPlausibleEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
-
-export function submitLaunchEmail(email: string): EngagementResult {
-  const trimmed = email.trim();
-  if (!isPlausibleEmail(trimmed)) {
-    return { ok: false, status: "invalid", message: "Enter an email address." };
-  }
-  if (!launchListReady()) {
-    return {
-      ok: false,
-      status: "not-configured",
-      message: `Launch updates are not open yet. This address was not saved. ${NOT_SAVED}`,
-    };
-  }
-  return {
-    ok: false,
-    status: "not-configured",
-    message: `Launch updates are not open yet. This address was not saved. ${NOT_SAVED}`,
-  };
 }
 
 export function submitFlavorPicks(): EngagementResult {

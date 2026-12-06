@@ -20,7 +20,7 @@ const questions = [
   },
   {
     q: "How do I hear about the launch?",
-    a: "The launch list is not open yet. The form on the homepage does not save an email address.",
+    a: "Use Notify me at launch on the homepage. Your address is stored for launch updates. Each note will include a way to unsubscribe.",
   },
   {
     q: "What happens when I build a six?",

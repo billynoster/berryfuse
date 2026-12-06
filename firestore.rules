@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  // Collection: launchSignups/{lowercaseEmail}
+  //   email: string
+  //   createdAt: timestamp
+  //   source: "site-form"
+  //
+  // Cloud Run writes these with the Admin SDK, which bypasses security rules.
+  // Clients have no Firebase config. Every client read and write stays denied.
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

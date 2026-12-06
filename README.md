@@ -22,11 +22,11 @@ Open http://localhost:3000. `npm run dev` starts the development server.
 - Pick six cans on `/build`, including repeats. Share stays disabled until the count is exactly six.
 - Read the story, FAQ, contact, retail, and privacy pages.
 
-Flavor picks stay in this browser under `berry-fuse-picks-v1`. They are not sent. Launch, contact, and retail forms explain that nothing is saved.
+Flavor picks stay in this browser under `berry-fuse-picks-v1`. They are not sent. Notify me at launch POSTs to `/api/launch` and stores one Firestore document per address in `launchSignups`. Contact and retail forms still explain that nothing is saved.
 
 ## Configuration
 
-`src/config/features.ts` holds `commerceEnabled`, the launch list, the preference poll, and the contact and retail inboxes. Each collection switch stays off until a provider, a privacy notice, and a backend exist. Do not invent those values.
+`src/config/features.ts` holds `commerceEnabled`, the launch list, the preference poll, and the contact and retail inboxes. Commerce, flavor votes, and the contact and retail inboxes stay off. The launch list is stored by Cloud Run in Firestore with Application Default Credentials. Do not commit a service account key.
 
 Merchant fields live in `src/config/commerce.ts`. Leave `priceCents`, `size`, `inventory`, and `priceId` null until they are real. There is no checkout key. Currency defaults to `USD`. `packSize` is `6`.
 
@@ -41,9 +41,19 @@ Colors and flavor names come from `src/data/tokens.json`. Asset gaps are listed 
 ## Still needed before launch
 
 - A daylight story still, a six-pack carrier, and an Open Graph image. Transparent cans and the three campaign heroes are already in `public/`
-- Email provider, preference-vote backend, and retailer inbox
+- Sending launch notes (the address is stored; this site does not send mail), a preference-vote backend, and a retailer inbox
 - Final formulas and label copy
 - Sellable SKUs, can size, inventory, prices, and price IDs
 - Fulfillment, tax, shipping, policies, and a checkout provider
 
 Do not publish this site or turn on payments before those are in place.
+
+## Launch signups
+
+`POST /api/launch` checks the address, stores it in lowercase, and writes the `launchSignups` collection in the default Firestore database (project `berryfuse`, region `us-central1`). The document id is the address. A repeat submit is success and does not create a second document. Fields are `email`, `createdAt` (server time), and `source` (`site-form`).
+
+The form says the address was saved only after that write succeeds. If the write fails, it says nothing was saved. No mail is sent.
+
+Cloud Run uses the runtime service account. There is no Firebase client config in this repo. `firestore.rules` denies every client read and write. Those rules are committed here and are not applied until they are published in the Firebase console or with `firebase deploy --only firestore:rules`. If a signup fails in production, grant the Cloud Run runtime service account the Cloud Datastore User role on project `berryfuse`.
+
+A local write needs Application Default Credentials on that machine, for example `GOOGLE_APPLICATION_CREDENTIALS` pointing at a key file that stays outside git. Do not invent a key and do not paste one into the repo.

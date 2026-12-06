@@ -1,16 +1,16 @@
 /**
  * Public switches for the pre-launch site.
  * Ecommerce modules stay in the repo and render only when `commerceEnabled` is true.
- * Email, flavor votes, and retailer inquiries stay closed until a real backend is set.
- * Do not put provider secrets in this file.
+ * Launch addresses are stored by POST /api/launch in Firestore. No key belongs in this file.
+ * Flavor votes and the contact and retail inboxes stay closed.
  */
 export const commerceEnabled = false;
 
 export const launchList = {
-  provider: null as string | null,
-  /** A collection privacy notice must exist before any address is stored. */
-  privacyNotice: null as string | null,
-  backend: null as string | null,
+  provider: "firestore" as const,
+  /** Shown on the launch form and the privacy page. */
+  privacyNotice: "Your address is stored for launch updates. Each note will include a way to unsubscribe.",
+  backend: "cloud-run" as const,
 };
 
 export const preferencePoll = {
