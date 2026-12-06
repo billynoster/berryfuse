@@ -1,14 +1,29 @@
 import { describe, expect, it } from "vitest";
 import { slugs } from "@/lib/catalog";
 import { emptyDraft, increment } from "@/lib/pack";
-import { parsePicks, selectionLabel, serializePicks } from "@/lib/picks";
+import {
+  addPick,
+  parsePickOrder,
+  parsePicks,
+  removePickAt,
+  selectionCount,
+  selectionLabel,
+  serializePicks,
+} from "@/lib/picks";
 
 describe("flavor picks", () => {
   it("describes progress without treating six as an order", () => {
-    expect(selectionLabel(0, 6)).toBe("0 of 6 selected");
-    expect(selectionLabel(3, 6)).toBe("Choose three more");
-    expect(selectionLabel(5, 6)).toBe("Choose one more");
-    expect(selectionLabel(6, 6)).toBe("Your six are ready!");
+    expect(selectionCount(0, 6)).toBe("0 of 6 selected");
+    expect(selectionLabel(0, 6)).toBe("Pick your first flavor.");
+    expect(selectionLabel(1, 6)).toBe("5 more to go.");
+    expect(selectionLabel(4, 6)).toBe("2 more to go.");
+    expect(selectionLabel(5, 6)).toBe("One more to go!");
+    expect(selectionLabel(6, 6)).toBe("Looking good. Your six is ready!");
+    for (let total = 0; total <= 6; total += 1) {
+      const text = `${selectionCount(total, 6)} ${selectionLabel(total, 6)}`.toLowerCase();
+      expect(text).not.toContain("preview only");
+      expect(text).not.toContain("vintage orchard");
+    }
   });
 
   it("drops invalid stored picks and keeps a valid six", () => {
@@ -21,5 +36,33 @@ describe("flavor picks", () => {
     draft = increment(draft, "blackberry-lime", 6);
     const parsed = parsePicks(serializePicks(draft), slugs, 6);
     expect(parsed["blackberry-lime"]).toBe(2);
+  });
+
+  it("keeps the order cans were added and still reads older counts", () => {
+    let state = { draft: emptyDraft(slugs), order: [] as string[] };
+    state = addPick(state.draft, state.order, "raspberry-peach", 6);
+    state = addPick(state.draft, state.order, "blackberry-lime", 6);
+    state = addPick(state.draft, state.order, "raspberry-peach", 6);
+    const raw = serializePicks(state.draft, state.order);
+    const draft = parsePicks(raw, slugs, 6);
+    expect(parsePickOrder(raw, draft, slugs, 6)).toEqual([
+      "raspberry-peach",
+      "blackberry-lime",
+      "raspberry-peach",
+    ]);
+    const removed = removePickAt(draft, state.order, 0);
+    expect(removed.order).toEqual(["blackberry-lime", "raspberry-peach"]);
+    expect(removed.draft["raspberry-peach"]).toBe(1);
+
+    const legacy = JSON.stringify({
+      version: 1,
+      counts: { "blackberry-lime": 1, "cranberry-orange": 1 },
+    });
+    const legacyDraft = parsePicks(legacy, slugs, 6);
+    expect(parsePickOrder(legacy, legacyDraft, slugs, 6)).toEqual(["blackberry-lime", "cranberry-orange"]);
+    expect(parsePickOrder(JSON.stringify({ version: 1, counts: legacyDraft, order: ["nope"] }), legacyDraft, slugs, 6)).toEqual([
+      "blackberry-lime",
+      "cranberry-orange",
+    ]);
   });
 });

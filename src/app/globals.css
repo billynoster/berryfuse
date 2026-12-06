@@ -47,6 +47,12 @@ body {
   color: var(--ivory);
 }
 
+.btn-ink:disabled {
+  background: transparent;
+  color: var(--ink);
+  outline: 2px solid var(--ink);
+}
+
 .btn-ivory {
   background: var(--ivory);
   color: var(--ink);
@@ -154,8 +160,221 @@ body {
 }
 
 .pack-control {
-  scroll-margin-top: 14rem;
+  scroll-margin-top: 6.5rem;
   scroll-margin-bottom: 2rem;
+}
+
+.build-intro h1 {
+  font-size: clamp(40px, 4.5vw, 64px);
+}
+
+.build-summary h2 {
+  font-size: 40px;
+}
+
+.build-card {
+  box-shadow: inset 0 0 0 2px transparent;
+  transition: box-shadow 200ms ease;
+}
+
+.build-card-selected {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.build-can {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.build-can img,
+.build-can svg {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+.build-can img {
+  object-fit: contain;
+  object-position: center bottom;
+  object-view-box: inset(1.5% 4% 1.5% 4%);
+  filter: drop-shadow(0 8px 5px rgb(73 12 50 / 0.22));
+}
+
+.build-can-card {
+  height: 176px;
+}
+
+.build-can-bar {
+  height: 36px;
+}
+
+.build-can-summary {
+  height: 104px;
+}
+
+.build-can-done {
+  height: 168px;
+}
+
+.build-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  border-top: 2px solid var(--ink);
+  background: var(--ivory);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.build-sheet {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.build-sheet[open] {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.build-sheet::backdrop {
+  background: rgb(73 12 50 / 0.4);
+}
+
+.build-sheet-panel {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-height: min(88dvh, 840px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-top: 2px solid var(--ink);
+  background: var(--ivory);
+  color: var(--ink);
+  padding: 0.25rem 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  .build-can-card {
+    height: 184px;
+  }
+
+  .build-can-done {
+    height: 208px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .build-can-card {
+    height: 248px;
+  }
+
+  .build-can-summary {
+    height: 112px;
+  }
+
+  .build-summary {
+    max-height: calc(100dvh - 7.5rem);
+    overflow-y: auto;
+    padding-bottom: 0.5rem;
+  }
+
+  .build-bar {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  html:has([data-build-bar]) {
+    scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  body:has([data-build-bar]) footer {
+    margin-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  .pack-control {
+    scroll-margin-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .build-card:hover {
+    transform: translateY(-4px);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .build-qty {
+    animation: build-qty 180ms ease;
+  }
+
+  .build-slot-in {
+    animation: build-can-in 220ms ease;
+  }
+
+  .build-swirl-spin {
+    animation: build-swirl 280ms ease;
+  }
+
+  .build-sheet-panel {
+    animation: build-sheet-in 220ms ease;
+  }
+}
+
+@keyframes build-qty {
+  from {
+    opacity: 0.35;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes build-can-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes build-swirl {
+  from {
+    transform: rotate(-28deg);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes build-sheet-in {
+  from {
+    transform: translateY(12px);
+  }
+
+  to {
+    transform: none;
+  }
 }
 
 #launch {
