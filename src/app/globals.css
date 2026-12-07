@@ -90,6 +90,8 @@ button.build-share:disabled {
 
 .hero-copy h1 {
   font-size: clamp(48px, 4vw, 64px);
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .flavor-card,

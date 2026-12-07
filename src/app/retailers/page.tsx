@@ -148,7 +148,10 @@ export default function RetailersPage() {
         }
       >
         <p className="text-[14px] leading-5 font-bold tracking-[0.18em]">FOR RETAILERS</p>
-        <h1 className="mt-4">Make room for something refreshing.</h1>
+        <h1 className="mt-4">
+          <span className="block">Make room for</span>
+          <span className="block">something refreshing.</span>
+        </h1>
         <p className="mt-6 text-[18px] leading-7">
           Berry Fuse™ is a sparkling drink brand taking shape in Middle Tennessee. We&apos;re looking for independent
           shops, cafés and markets interested in carrying our first flavors.
