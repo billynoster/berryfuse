@@ -15,6 +15,10 @@ export default function StoryPage() {
     <>
       <CampaignHero image={motion}>
         <h1>It starts with a berry.</h1>
+        <p className="mt-6">
+          <span className="inline-block">Born in Tennessee.</span>{" "}
+          <span className="inline-block">Made with purpose.</span>
+        </p>
       </CampaignHero>
       <div className="mx-auto w-full max-w-[720px] px-4 py-12 sm:px-6">
         <p>
