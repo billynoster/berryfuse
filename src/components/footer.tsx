@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { PartnerLink } from "@/components/retailers/partner-link";
 import { commerceEnabled } from "@/config/features";
 import { footerNav } from "@/lib/nav";
 
@@ -17,6 +18,7 @@ export function Footer() {
               {item.label}
             </Link>
           ))}
+          <PartnerLink source="footer" className="inline-flex min-h-11 items-center font-medium underline" />
           {commerceEnabled ? (
             <Link href="/bag" className="inline-flex min-h-11 items-center font-medium underline">
               Bag

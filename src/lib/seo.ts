@@ -77,10 +77,12 @@ export const publicPages = {
     description: "Contact Berry Fuse. Messages are not being collected yet.",
     image: homeLineupImage,
   },
-  retail: {
-    path: "/retail",
-    title: "Retail inquiries",
-    description: "Retail inquiries for Berry Fuse. Messages are not being collected yet.",
+  retailers: {
+    path: "/retailers",
+    title: "Become a Retail Partner | Berry Fuse™",
+    absoluteTitle: true,
+    description:
+      "Interested in carrying Berry Fuse sparkling drinks? Meet our Middle Tennessee brand and tell us what you'd like to stock.",
     image: homeLineupImage,
   },
   privacy: {
@@ -92,7 +94,7 @@ export const publicPages = {
 } as const satisfies Record<string, PublicPage>;
 
 /** Paths that must stay out of the sitemap and out of the index. */
-export const privatePathPrefixes = ["/api/", "/bag", "/review"] as const;
+export const privatePathPrefixes = ["/api/", "/bag", "/review", "/admin", "/retailers/"] as const;
 
 export function canonicalUrl(path: string): string {
   if (path === "/" || path === "") return siteUrl;
@@ -113,11 +115,12 @@ export function indexablePaths(): string[] {
     publicPages.story.path,
     publicPages.faq.path,
     publicPages.contact.path,
-    publicPages.retail.path,
+    publicPages.retailers.path,
     publicPages.privacy.path,
   ];
 }
 
+/** `/retailers` itself is public; everything under it (sign-in, portal) is private. */
 export function isPrivatePath(path: string): boolean {
   return privatePathPrefixes.some((prefix) => path === prefix || path.startsWith(prefix));
 }

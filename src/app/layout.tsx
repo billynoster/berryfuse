@@ -4,6 +4,7 @@ import { BagDrawer } from "@/components/bag-drawer";
 import { CartAnnouncer, CartProvider, SiteFrame } from "@/components/cart-provider";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { MainRegion, PublicChrome } from "@/components/site-chrome";
 import { commerceEnabled } from "@/config/features";
 import { siteUrl, titleTemplate } from "@/lib/seo";
 import "./globals.css";
@@ -41,13 +42,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <a className="skip-link" href="#main">
               Skip to content
             </a>
-            <div data-sticky-header className="sticky top-0 z-30 bg-ivory">
-              <Header />
-            </div>
-            <main id="main" tabIndex={-1} className="outline-none">
-              {children}
-            </main>
-            <Footer />
+            <PublicChrome>
+              <div data-sticky-header className="sticky top-0 z-30 bg-ivory">
+                <Header />
+              </div>
+            </PublicChrome>
+            <MainRegion>{children}</MainRegion>
+            <PublicChrome>
+              <Footer />
+            </PublicChrome>
           </SiteFrame>
           {commerceEnabled ? <BagDrawer /> : null}
           <CartAnnouncer />

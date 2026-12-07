@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
-import { submitContact, submitRetailInquiry, type EngagementResult } from "@/lib/engagement";
+import { submitContact, type EngagementResult } from "@/lib/engagement";
 import {
   LAUNCH_FORM_NOTE,
   LAUNCH_NOT_SAVED_MESSAGE,
@@ -12,7 +12,7 @@ import {
 } from "@/lib/launch-signup";
 
 type HonestFormProps = {
-  intent: "launch" | "contact" | "retail";
+  intent: "launch" | "contact";
   tone?: "ink" | "ivory";
 };
 
@@ -26,11 +26,6 @@ const copy = {
     note: "Contact messages are not being collected yet. Nothing you enter is saved.",
     button: "Send message",
     messageLabel: "Message",
-  },
-  retail: {
-    note: "Retail inquiries are not being collected yet. Nothing you enter is saved.",
-    button: "Send inquiry",
-    messageLabel: "About your store",
   },
 } as const;
 
@@ -50,8 +45,7 @@ export function HonestForm({ intent, tone = "ink" }: HonestFormProps) {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (intent !== "launch") {
-      if (intent === "retail") setResult(submitRetailInquiry(email, message));
-      else setResult(submitContact(email, message));
+      setResult(submitContact(email, message));
       return;
     }
     if (submitLock.current) return;
