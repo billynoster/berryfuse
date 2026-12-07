@@ -83,7 +83,7 @@ export default async function BusinessDetailPage({ params }: { params: Promise<{
             <strong>Flavors:</strong> {business.flavorIds.map((flavor) => productName(flavor)).join(", ") || "—"}
           </p>
           <p className="mt-2">
-            <strong>Opening quantity:</strong> {labelFor(OPENING_QUANTITIES, business.openingQuantity)} (nonbinding)
+            <strong>Opening quantity (nonbinding):</strong> {labelFor(OPENING_QUANTITIES, business.openingQuantity)}
           </p>
           <p className="mt-2">
             <strong>Setup:</strong>{" "}

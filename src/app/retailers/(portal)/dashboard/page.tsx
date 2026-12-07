@@ -64,7 +64,10 @@ export default async function DashboardPage() {
             <p className="mt-4">You haven&apos;t picked flavors yet.</p>
           )}
           <p className="mt-4 text-[16px] leading-[22px]">
-            Potential opening quantity: {labelFor(OPENING_QUANTITIES, business.openingQuantity)} (nonbinding)
+            Potential opening quantity:{" "}
+            {business.openingQuantity
+              ? `${labelFor(OPENING_QUANTITIES, business.openingQuantity)} (nonbinding)`
+              : "not shared yet"}
           </p>
           <Link href="/retailers/products" className="mt-4 inline-flex min-h-11 items-center font-bold underline">
             Update preferences

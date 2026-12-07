@@ -124,7 +124,7 @@ export default async function InquiryDetailPage({ params }: { params: Promise<{ 
               <Row label="Flavors">
                 {inquiry.flavorIds.length ? inquiry.flavorIds.map((flavor) => productName(flavor)).join(", ") : null}
               </Row>
-              <Row label="Opening quantity">{labelFor(OPENING_QUANTITIES, inquiry.openingQuantity)} (nonbinding)</Row>
+              <Row label="Opening quantity (nonbinding)">{labelFor(OPENING_QUANTITIES, inquiry.openingQuantity)}</Row>
               <Row label="Samples">{labelFor(SAMPLE_INTEREST, inquiry.sampleInterest)}</Row>
               <Row label="Heard about us">{labelFor(REFERRALS, inquiry.referral)}</Row>
               <Row label="Notes">
