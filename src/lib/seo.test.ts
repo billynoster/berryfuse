@@ -96,6 +96,17 @@ describe("search indexing", () => {
     }
   });
 
+  it("publishes the approved Our Story title, description, and canonical", () => {
+    const story = pageMetadata(publicPages.story);
+    expect(publicPages.story.absoluteTitle).toBe(true);
+    expect(story.title).toEqual({ absolute: "Our Story | Berry Fuse™ Sparkling" });
+    expect(story.description).toBe(
+      "Meet the founder of Berry Fuse and discover the Middle Tennessee story behind our sparkling flavor pairings, real berry juice and commitment to simple ingredients.",
+    );
+    expect(story.alternates?.canonical).toBe("https://berryfuse.com/story");
+    expect(story.openGraph?.url).toBe("https://berryfuse.com/story");
+  });
+
   it("keeps the blanket noindex header off public routes", () => {
     const config = readFileSync(new URL("../../next.config.ts", import.meta.url), "utf8");
     expect(config).not.toContain('source: "/:path*"');

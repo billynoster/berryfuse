@@ -28,13 +28,6 @@ const lineupImage: ShareImage = {
   alt: "Two people on a beach toasting with Blackberry and Lime and Strawberry and Hibiscus cans, beside a cooler holding Blueberry and Lemon, Raspberry and Peach, Cranberry and Orange, and Black Cherry and Raspberry.",
 };
 
-const motionImage: ShareImage = {
-  url: "/hero/03-motion-1920.webp",
-  width: 1920,
-  height: 1080,
-  alt: "Three Berry Fuse cans floating in front of pink and gold shapes: Raspberry and Peach, Cranberry and Orange, and Black Cherry and Raspberry.",
-};
-
 export type PublicPage = {
   path: string;
   title: string;
@@ -66,9 +59,11 @@ export const publicPages = {
   },
   story: {
     path: "/story",
-    title: "Our story",
-    description: "Berry Fuse began with a curiosity about unexpected flavor combinations.",
-    image: motionImage,
+    title: "Our Story | Berry Fuse™ Sparkling",
+    absoluteTitle: true,
+    description:
+      "Meet the founder of Berry Fuse and discover the Middle Tennessee story behind our sparkling flavor pairings, real berry juice and commitment to simple ingredients.",
+    image: homeLineupImage,
   },
   faq: {
     path: "/faq",

@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
       { source: "/api/:path*", headers: noindex },
       { source: "/bag/:path*", headers: noindex },
       { source: "/review/:path*", headers: noindex },
+      {
+        source: "/story",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=300, stale-while-revalidate=60",
+          },
+        ],
+      },
     ];
   },
 };

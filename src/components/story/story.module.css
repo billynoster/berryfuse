@@ -1,0 +1,100 @@
+.wordmark {
+  display: block;
+  width: min(100%, 300px);
+  aspect-ratio: 561 / 321;
+  background-color: #fff6e7;
+  -webkit-mask-image: url("/brand/H2-tm.svg");
+  mask-image: url("/brand/H2-tm.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  mask-mode: alpha;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: story-rise 720ms ease both;
+  }
+
+  .swirl {
+    animation: story-swirl 880ms ease both;
+  }
+
+  .can {
+    animation: story-rise 680ms ease both;
+  }
+
+  .can:nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .can:nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  .can:nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  .can:nth-child(5) {
+    animation-delay: 280ms;
+  }
+
+  .can:nth-child(6) {
+    animation-delay: 350ms;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .swirl,
+    .can {
+      animation-delay: 0ms;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+
+    .can:nth-child(2) {
+      animation-range: entry 4% cover 38%;
+    }
+
+    .can:nth-child(3) {
+      animation-range: entry 8% cover 42%;
+    }
+
+    .can:nth-child(4) {
+      animation-range: entry 12% cover 46%;
+    }
+
+    .can:nth-child(5) {
+      animation-range: entry 16% cover 50%;
+    }
+
+    .can:nth-child(6) {
+      animation-range: entry 20% cover 54%;
+    }
+  }
+}
+
+@keyframes story-rise {
+  from {
+    transform: translateY(16px);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes story-swirl {
+  from {
+    transform: rotate(-28deg);
+  }
+
+  to {
+    transform: none;
+  }
+}
