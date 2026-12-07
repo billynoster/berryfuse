@@ -10,7 +10,7 @@ export function Logo({ className = "w-[72px] sm:w-[112px]", tm = false }: LogoPr
     <img
       src={tm ? "/brand/H2-tm.svg" : "/brand/H2.svg"}
       alt="Berry Fuse"
-      width={tm ? 659 : 512}
+      width={tm ? 561 : 512}
       height={321}
       className={tm ? className : `h-auto ${className}`}
     />
