@@ -31,8 +31,19 @@ export const founderPortrait: StoryPhoto | null = null;
 /** 1600×2000 fruit pairing still. Null uses the three pairing cans. */
 export const pairingPhoto: StoryPhoto | null = null;
 
-/** 2880×1620 Middle Tennessee landscape. Null uses the illustrated field. */
+/** 2880×1620 Middle Tennessee landscape. Null keeps the illustrated field. */
 export const tennesseePhoto: StoryPhoto | null = null;
+
+/**
+ * Oval picnic scene for the Tennessee hills. The source frame and corner leaf
+ * are knocked out; this is the scene itself, not a claim about a farm.
+ */
+export const tennesseeEllipse = {
+  src: "/story/tennessee-ellipse.webp",
+  width: 791,
+  height: 473,
+  alt: "Six Berry Fuse cans in an open picnic cooler on a checkered blanket, with a basket of berries, at sunset among rolling hills, a red barn, and an oak tree.",
+} as const;
 
 /** Transparent handwritten signature. Null keeps the reserved rule. */
 export const founderSignature: { src: string; width: number; height: number } | null = null;

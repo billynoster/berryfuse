@@ -1,5 +1,5 @@
 import { storyCopy } from "@/components/story/copy";
-import { storySlots, tennesseePhoto } from "@/components/story/media";
+import { storySlots, tennesseeEllipse, tennesseePhoto } from "@/components/story/media";
 
 export function TennesseeRoots() {
   const { tennessee } = storyCopy;
@@ -39,15 +39,23 @@ export function TennesseeRoots() {
 
   return (
     <section className="overflow-hidden bg-ivory" data-tennessee-slot={storySlots.tennessee}>
-      <div className="mx-auto w-full max-w-[1280px] px-4 pt-16 sm:px-6 sm:pt-24">{copy}</div>
+      <div className="relative mx-auto w-full max-w-[1280px] px-4 pt-16 sm:px-6 sm:pt-24">
+        <div className="max-w-xl">{copy}</div>
+        <img
+          src={tennesseeEllipse.src}
+          alt={tennesseeEllipse.alt}
+          width={tennesseeEllipse.width}
+          height={tennesseeEllipse.height}
+          className="relative z-10 mx-auto mt-10 w-[min(86%,300px)] sm:mt-12 sm:w-[360px] lg:absolute lg:right-6 lg:bottom-0 lg:mt-0 lg:w-[min(34%,420px)] lg:translate-y-[22%]"
+        />
+      </div>
       <svg
         viewBox="0 0 1440 480"
         preserveAspectRatio="xMidYMax slice"
-        className="mt-14 block h-52 w-full sm:mt-16 sm:h-72 lg:h-80"
+        className="relative z-0 -mt-32 block h-52 w-full sm:-mt-40 sm:h-72 lg:mt-0 lg:h-80"
         aria-hidden="true"
         focusable="false"
       >
-        <circle cx="1188" cy="168" r="52" fill="#FFB953" />
         <path d="M0 250C260 160 440 320 760 230C1060 150 1240 280 1440 210V480H0Z" fill="#FFC499" />
         <path d="M0 320C300 240 560 390 920 300C1160 240 1300 360 1440 290V480H0Z" fill="#FFB953" />
         <path d="M0 390C340 330 680 460 1020 380C1220 330 1340 420 1440 380V480H0Z" fill="#490C32" />
