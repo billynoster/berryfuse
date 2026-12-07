@@ -3,7 +3,8 @@ service cloud.firestore {
   // Collection: launchSignups/{lowercaseEmail}
   //   email: string
   //   createdAt: timestamp
-  //   source: "site-form"
+  //   source: "site-form" | "retail-inquiry"
+  //   consent: only for "retail-inquiry" (at, source, copyVersion, copy, inquiryId)
   //
   // Collection: preferenceSubmissions/{idempotencyKey}
   //   submissionId, createdAt, flavorQuantities, selectionOrder, totalCans,
@@ -11,6 +12,23 @@ service cloud.firestore {
   //   selectionMethod, waitlistOptIn, referralSource, utmCampaign,
   //   lineupVersion, idempotencyKey
   //   subscriberEmail: only when waitlistOptIn is true
+  //
+  // Retail partnerships (additive; see src/lib/retail/types.ts for every field):
+  //   retailInquiries/{inq_<hash of idempotency key>}  public inquiries, lead stage, consent evidence
+  //   retailBusinesses/{id}         approved businesses, preferences, onboarding
+  //   retailMemberships/{uid}__{businessId}  verified user ↔ business, role, status
+  //   retailInvitations/{id}        SHA-256 token digest, expiry, accepted/revoked
+  //   retailLocations/{id}          partner locations; listingConsent/published always false
+  //   retailSampleRequests/{id}     delivery snapshot, status history, tracking
+  //   retailResources/{id}          protected file key in Cloud Storage, publication state
+  //   retailAnnouncements/{id}      draft/published/archived updates
+  //   retailSupportRequests/{id}    partner questions
+  //   retailInternalNotes/{id}      admin-only notes
+  //   retailAuditEvents/{id}        admin-only audit trail
+  //   notificationJobs/{template__eventId__recipient}  email delivery state
+  //   retailAdmins/{uid}            provisioned only by scripts/retail-grant-admin.mjs
+  //   retailRateLimits/{hash}       hashed fixed-window counters (TTL on expiresAt)
+  //   retailSignInLinks/{hash}      one-time sign-in link records (TTL on expiresAt)
   //
   // Cloud Run writes these with the Admin SDK, which bypasses security rules.
   // Clients have no Firebase config. Every client read and write stays denied.

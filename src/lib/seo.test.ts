@@ -25,7 +25,7 @@ describe("search indexing", () => {
       "/story",
       "/faq",
       "/contact",
-      "/retail",
+      "/retailers",
       "/privacy",
     ]);
     expect(new Set(paths).size).toBe(paths.length);
@@ -52,7 +52,11 @@ describe("search indexing", () => {
       expect(path).not.toBe("/review");
       expect(path).not.toBe("/shop");
     }
-    expect(privatePathPrefixes).toEqual(["/api/", "/bag", "/review"]);
+    expect(privatePathPrefixes).toEqual(["/api/", "/bag", "/review", "/admin", "/retailers/"]);
+    expect(isPrivatePath("/retailers")).toBe(false);
+    for (const path of ["/retailers/sign-in", "/retailers/dashboard", "/retailers/auth/callback", "/admin/retailers"]) {
+      expect(isPrivatePath(path)).toBe(true);
+    }
   });
 
   it("points robots.txt at the sitemap and leaves public pages crawlable", () => {

@@ -1,0 +1,12 @@
+rules_version = '2';
+service firebase.storage {
+  // retail-resources/{resourceId}/v{version}.{ext}
+  //   Partner resources. Cloud Run reads and writes them with the Admin SDK and
+  //   streams downloads through /api/retailers/resources/{id} after checking access.
+  // Clients have no Firebase config. Every client read and write stays denied.
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -3,7 +3,9 @@
  * Ecommerce modules stay in the repo and render only when `commerceEnabled` is true.
  * Launch addresses are stored by POST /api/launch in Firestore.
  * Flavor preferences are stored by POST /api/picks in Firestore.
- * No key belongs in this file. The contact and retail inboxes stay closed.
+ * Retail inquiries are stored by POST /api/retailers/inquiries; the partner portal is gated by
+ * RETAIL_PORTAL_ENABLED and server configuration (see src/lib/retail/config.ts).
+ * No key belongs in this file. The contact inbox stays closed.
  */
 export const commerceEnabled = false;
 
@@ -18,10 +20,6 @@ export const preferencePoll = {
   backend: null as string | null,
 };
 
-export const retailerInbox = {
-  backend: null as string | null,
-};
-
 export const contactInbox = {
   backend: null as string | null,
 };
@@ -32,10 +30,6 @@ export function launchListReady(): boolean {
 
 export function preferencePollReady(): boolean {
   return Boolean(preferencePoll.backend);
-}
-
-export function retailerInboxReady(): boolean {
-  return Boolean(retailerInbox.backend);
 }
 
 export function contactInboxReady(): boolean {

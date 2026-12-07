@@ -1,4 +1,4 @@
-import { contactInboxReady, preferencePollReady, retailerInboxReady } from "@/config/features";
+import { contactInboxReady, preferencePollReady } from "@/config/features";
 
 export type EngagementResult = {
   ok: false;
@@ -25,10 +25,6 @@ export function submitFlavorPicks(): EngagementResult {
     status: "not-configured",
     message: "Flavor picks are not being collected yet. This selection stays in this browser and was not sent.",
   };
-}
-
-export function submitRetailInquiry(email: string, message: string): EngagementResult {
-  return submitNote(email, message, retailerInboxReady(), "Retail inquiries are not being collected yet.");
 }
 
 export function submitContact(email: string, message: string): EngagementResult {

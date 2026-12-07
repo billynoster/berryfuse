@@ -3,6 +3,7 @@ import { CampaignHero } from "@/components/campaign-hero";
 import { CanSlot } from "@/components/can-slot";
 import { FlavorCard } from "@/components/flavor-card";
 import { HonestForm } from "@/components/honest-form";
+import { RetailTeaser } from "@/components/retailers/retail-teaser";
 import { SwirlMark } from "@/components/swirl";
 import { getProduct, products } from "@/lib/catalog";
 import { pageMetadata, publicPages } from "@/lib/seo";
@@ -123,6 +124,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <RetailTeaser />
     </>
   );
 }

@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "retail:admin": "node scripts/retail-grant-admin.mjs"
   },
   "dependencies": {
     "firebase-admin": "^14.5.1",
