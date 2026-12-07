@@ -19,7 +19,7 @@ export function FounderNote() {
           <div className="flex aspect-[4/5] flex-col justify-between bg-[#FFE7BF] p-8 sm:p-10">
             <SwirlMark className="h-14 w-14" />
             <div>
-              <p className="text-[14px] leading-5 font-bold tracking-[0.18em]">LINDEN, TENNESSEE</p>
+              <p className="text-[14px] leading-5 font-bold tracking-[0.18em]">{founder.sign[2].toUpperCase()}</p>
               <p className="mt-4 text-[clamp(64px,8vw,104px)] leading-[0.88] font-bold tracking-[-0.045em]">Billy</p>
             </div>
           </div>

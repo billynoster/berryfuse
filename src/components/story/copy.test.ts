@@ -29,7 +29,7 @@ describe("Our Story copy", () => {
     expect(storyCopy.closing.statement).toBe("Where flavors fuse.");
     expect(storyCopy.closing.primary).toEqual({ label: "Build your six", href: "/build" });
     expect(storyCopy.closing.secondary).toEqual({ label: "Notify me at launch", href: "/#launch" });
-    expect(storyCopy.founder.sign).toEqual(["Billy No", "Founder, Berry Fuse™", "Linden, Tennessee"]);
+    expect(storyCopy.founder.sign).toEqual(["Billy No", "Founder, Berry Fuse™", "Nashville, Tennessee"]);
   });
 
   it("stays inside the pre-launch claims", () => {

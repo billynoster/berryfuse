@@ -22,7 +22,7 @@ export const storyCopy = {
       "My hope is that when you reach for a Berry Fuse, you'll enjoy it just as much as I've enjoyed bringing this idea to life.",
       "Thank you for being part of the journey.",
     ],
-    sign: ["Billy No", "Founder, Berry Fuse™", "Linden, Tennessee"],
+    sign: ["Billy No", "Founder, Berry Fuse™", "Nashville, Tennessee"],
   },
   principles: {
     eyebrow: "WHAT MATTERS TO US",
