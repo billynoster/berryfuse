@@ -39,20 +39,20 @@ export function TennesseeRoots() {
 
   return (
     <section className="overflow-hidden bg-ivory" data-tennessee-slot={storySlots.tennessee}>
-      <div className="relative mx-auto w-full max-w-[1280px] px-4 pt-16 sm:px-6 sm:pt-24">
-        <div className="max-w-xl">{copy}</div>
+      <div className="relative z-10 mx-auto grid w-full max-w-[1280px] items-end gap-8 px-4 pt-16 sm:gap-10 sm:px-6 sm:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)] lg:gap-8 lg:pb-2">
+        <div className="max-w-xl lg:pb-8">{copy}</div>
         <img
           src={tennesseeEllipse.src}
           alt={tennesseeEllipse.alt}
           width={tennesseeEllipse.width}
           height={tennesseeEllipse.height}
-          className="relative z-10 mx-auto mt-10 w-[min(86%,300px)] sm:mt-12 sm:w-[360px] lg:absolute lg:right-6 lg:bottom-0 lg:mt-0 lg:w-[min(34%,420px)] lg:translate-y-[22%]"
+          className="mx-auto w-full max-w-[460px] sm:max-w-[540px] lg:mx-0 lg:max-w-[680px] lg:justify-self-end"
         />
       </div>
       <svg
         viewBox="0 0 1440 480"
         preserveAspectRatio="xMidYMax slice"
-        className="relative z-0 -mt-32 block h-52 w-full sm:-mt-40 sm:h-72 lg:mt-0 lg:h-80"
+        className="relative z-0 mt-6 block h-48 w-full sm:mt-8 sm:h-64 lg:mt-4 lg:h-72"
         aria-hidden="true"
         focusable="false"
       >
