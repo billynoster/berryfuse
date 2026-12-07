@@ -79,7 +79,14 @@ export function Header() {
     <header className={compact ? "py-1" : "py-2"}>
       <div className="mx-auto flex w-full max-w-[1280px] items-center gap-2 px-4 sm:px-6">
         <Link href="/" className="inline-flex min-h-11 shrink-0 items-center py-1">
-          <Logo className={compact ? "w-14 sm:w-20" : "w-16 sm:w-24"} />
+          <Logo
+            tm
+            className={
+              compact
+                ? "h-[35px] w-auto max-w-none sm:h-[50px]"
+                : "h-10 w-auto max-w-none sm:h-[60px]"
+            }
+          />
         </Link>
         <nav aria-label="Primary" className="ml-8 hidden items-center gap-6 lg:flex">
           {primaryNav.map((item) => {
