@@ -61,7 +61,7 @@ A local write needs Application Default Credentials on that machine, for example
 
 ## Retail partnerships
 
-`/retailers` is public. Its inquiry form POSTs to `/api/retailers/inquiries` and writes `retailInquiries` with the Admin SDK. A receipt goes to the retailer and an alert to `RETAIL_FOUNDER_EMAIL` through `notificationJobs`. The inquiry is saved even when mail fails; failed mail shows up in admin under Notifications. Marketing consent is a separate, unchecked box and is stored with its evidence.
+`/retailers` is public on both `https://berryfuse.com` and `https://www.berryfuse.com`. Its inquiry form POSTs to `/api/retailers/inquiries` on the same host and writes `retailInquiries` with the Admin SDK. Those two origins are accepted together; a post from any other host is rejected. Saving an inquiry does not require any `RETAIL_*` variable. A receipt goes to the retailer and an alert to `RETAIL_FOUNDER_EMAIL` through `notificationJobs` only when email is configured (`RETAIL_EMAIL_TRANSPORT=resend`, `RETAIL_EMAIL_FROM`, `RESEND_API_KEY`, and `RETAIL_FOUNDER_EMAIL`). The inquiry is saved even when mail fails; failed mail shows up in admin under Notifications. Marketing consent is a separate, unchecked box and is stored with its evidence.
 
 Sign-in, the partner portal (`/retailers/dashboard` and the pages beside it) and founder admin (`/admin/retailers`) return 404 until `RETAIL_PORTAL_ENABLED=true` and the origin, Firebase Auth, email and founder address are all configured. Partners join by invitation only and sign in with a Firebase Auth email link. Every read and write goes through server routes; `firestore.rules` and `storage.rules` deny all client access.
 

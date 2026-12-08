@@ -193,6 +193,9 @@ describe("Private retailer features stay closed until configured", () => {
     expect(config.emailTransport).toBe("none");
     expect(config.authEmulatorHost).toBeNull();
     expect(config.appOrigin).toBe("https://berryfuse.com");
+    expect(config.allowedOrigins).toEqual(["https://berryfuse.com", "https://www.berryfuse.com"]);
     expect(portalReadiness(config).ready).toBe(false);
+    const local = readRetailConfig({ NODE_ENV: "development" } as NodeJS.ProcessEnv);
+    expect(local.allowedOrigins).toEqual(["http://localhost:3000"]);
   });
 });

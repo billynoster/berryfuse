@@ -173,6 +173,29 @@ describe("Scenario 1 — anonymous retail inquiry", () => {
     expect(statuses[4]).toBe(429);
   });
 
+  it("saves an inquiry posted from www when only the apex origin is configured", async () => {
+    const deps = createTestDeps({
+      NODE_ENV: "production",
+      RETAIL_APP_ORIGIN: "https://berryfuse.com",
+      RETAIL_PORTAL_ENABLED: "false",
+      RETAIL_EMAIL_TRANSPORT: "none",
+    });
+    expect(deps.config.allowedOrigins).toEqual(["https://berryfuse.com", "https://www.berryfuse.com"]);
+
+    const saved = await submit(deps, inquiryPayload({ email: "www.shop@example.com" }), {
+      origin: "https://www.berryfuse.com",
+    });
+    expect(saved.status).toBe(200);
+    expect(await saved.json()).toMatchObject({ ok: true, status: "saved" });
+    expect(deps.db.all(COLLECTIONS.inquiries)).toHaveLength(1);
+
+    const foreign = await submit(deps, inquiryPayload({ email: "evil@example.com" }), {
+      origin: "https://evil.example",
+    });
+    expect(foreign.status).toBe(403);
+    expect(deps.db.all(COLLECTIONS.inquiries)).toHaveLength(1);
+  });
+
   it("derives a stable server ID from the idempotency key", () => {
     const key = idempotencyKey();
     expect(inquiryIdFor(key)).toBe(inquiryIdFor(key));

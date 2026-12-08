@@ -44,6 +44,22 @@ function originOf(raw: string | null): string | null {
   }
 }
 
+/**
+ * Cloud Run serves the public site on both the apex and www. A retailer who
+ * lands on either host posts the inquiry to that same host, so both origins
+ * have to pass the CSRF check. Any other host stays off the list.
+ */
+function berryfuseHostPair(appOrigin: string): string[] {
+  try {
+    const url = new URL(appOrigin);
+    const apex = url.hostname.toLowerCase().replace(/^www\./, "");
+    if (apex !== "berryfuse.com") return [];
+    return [`${url.protocol}//berryfuse.com`, `${url.protocol}//www.berryfuse.com`];
+  } catch {
+    return [];
+  }
+}
+
 export function readRetailConfig(env: NodeJS.ProcessEnv = process.env): RetailConfig {
   const emulator = Boolean(value(env, "FIRESTORE_EMULATOR_HOST"));
   const production = env.NODE_ENV === "production" && !emulator;
@@ -61,7 +77,7 @@ export function readRetailConfig(env: NodeJS.ProcessEnv = process.env): RetailCo
   return {
     portalEnabled: value(env, "RETAIL_PORTAL_ENABLED") === "true",
     appOrigin,
-    allowedOrigins: [...new Set([appOrigin, ...extra].filter(Boolean))],
+    allowedOrigins: [...new Set([appOrigin, ...berryfuseHostPair(appOrigin), ...extra].filter(Boolean))],
     founderEmail: value(env, "RETAIL_FOUNDER_EMAIL"),
     supportEmail: value(env, "RETAIL_SUPPORT_EMAIL") ?? value(env, "RETAIL_FOUNDER_EMAIL"),
     emailFrom: value(env, "RETAIL_EMAIL_FROM"),
