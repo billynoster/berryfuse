@@ -24,6 +24,14 @@ export function Footer() {
               Bag
             </Link>
           ) : null}
+          <a
+            href="https://x.com/drinkberryfuse"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center font-medium underline"
+          >
+            @drinkberryfuse
+          </a>
         </nav>
         <p className="text-[14px] leading-5">© {year} Berry Fuse</p>
       </div>
